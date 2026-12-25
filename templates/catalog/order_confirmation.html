@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Order request received | YourMarket{% endblock %}
+{% block content %}
+<section class="section narrow">
+  <p class="eyebrow">Order request</p><h1>Thank you, {{ order.customer_name }}.</h1>
+  <p>Your request <strong>{{ order.reference|slice:":8" }}</strong> has been saved. The store owner still needs to confirm payment and delivery with you.</p>
+  <p><strong>Total:</strong> €{{ order.total|floatformat:2 }}</p>
+  <p class="notice">This is not a paid or confirmed order. The website is not publicly launched yet.</p>
+  <a class="button" href="{% url 'catalog:product_list' %}">Return to products</a>
+</section>
+{% endblock %}

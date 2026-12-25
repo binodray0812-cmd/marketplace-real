@@ -1,0 +1,11 @@
+YOURMARKET - FIRST REAL WEBSITE STEPS
+
+1. Double-click CREATE-ADMIN.cmd.
+2. Choose your own username and password in the black command window.
+3. Double-click START-WEBSITE.cmd.
+4. Open http://127.0.0.1:8766/ in a browser to see the shop.
+5. Open http://127.0.0.1:8766/admin/ and sign in to add products.
+
+The site uses a Django backend and a local SQLite database. Product records are saved on this computer.
+The website is currently private and only runs on this computer. It is not published on the internet.
+It does not yet accept customer orders or payments and it does not have seller accounts.

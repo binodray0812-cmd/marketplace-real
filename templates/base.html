@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ store_settings.site_name|default:'YourMarket' }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">{{ store_settings.site_name|default:'YourMarket' }}</a>
+    <form class="search" action="/" method="get">
+      <input type="search" name="q" value="{{ query|default:'' }}" placeholder="Search products" aria-label="Search products">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="header-links"><a href="{% url 'catalog:cart' %}">Cart</a><a class="admin-link" href="/admin/">Store admin</a></nav>
+  </header>
+  {% if store_settings.announcement %}<aside class="announcement">{{ store_settings.announcement }}</aside>{% endif %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer>{{ store_settings.site_name|default:'YourMarket' }} · Portugal{% if store_settings.contact_email %} · {{ store_settings.contact_email }}{% endif %}</footer>
+</body>
+</html>

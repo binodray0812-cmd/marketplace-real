@@ -1,0 +1,15 @@
+YOURMARKET - PUBLIC DEPLOYMENT NOTES
+
+The website can be deployed from this folder using the included render.yaml. A deployment creates a public website, PostgreSQL database, and persistent space for product photos. The Render configuration uses paid hosting and database plans; check the current prices before creating them. Do not deploy until you are ready to accept the provider's charges.
+
+The code needs to be in a GitHub repository connected to your own Render account. Keep both accounts under your control. Never put passwords, payment keys, or customer data in the repository.
+
+After the first deployment:
+1. Use the Render dashboard to open the service Shell and run: python manage.py createsuperuser
+2. Sign in at https://YOUR-SITE-ADDRESS/admin/ with the private account you created.
+3. Add Store settings, products, prices, photos, and stock. Product sale dates use the site timezone, Europe/Lisbon.
+4. Open the public site and review every product and policy page before inviting customers.
+
+Current checkout records an unpaid order request. It does not charge a card, calculate delivery, send customer emails, or reserve stock. Do not advertise this as a completed online checkout until those services and required store policies are configured.
+
+Seller registration and seller payouts are not included yet. Add those after the owner-run shop, payment flow, delivery process, and support are working.

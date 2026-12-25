@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Your cart | YourMarket{% endblock %}
+{% block content %}
+<section class="section narrow">
+  <p class="eyebrow">Your shopping</p><h1>Shopping cart</h1>
+  {% if items %}
+    {% for row in items %}
+    <article class="cart-row">
+      <div><h2><a href="{% url 'catalog:product_detail' row.product.pk %}">{{ row.product.name }}</a></h2><p>€{{ row.product.price }} each</p></div>
+      <form method="post" action="{% url 'catalog:cart_update' row.product.pk %}" class="quantity-form">
+        {% csrf_token %}<label>Quantity <input type="number" name="quantity" value="{{ row.quantity }}" min="0" max="{{ row.product.stock_quantity }}"></label><button type="submit">Update</button>
+      </form>
+      <strong>€{{ row.line_total|floatformat:2 }}</strong>
+    </article>
+    {% endfor %}
+    <div class="cart-total"><strong>Subtotal</strong><strong>€{{ total|floatformat:2 }}</strong></div>
+    <p class="muted">Delivery cost and payment details will be confirmed before a live launch.</p>
+    <a class="button" href="{% url 'catalog:checkout' %}">Continue to checkout</a>
+  {% else %}<p>Your cart is empty.</p><a class="button" href="{% url 'catalog:product_list' %}">Browse products</a>{% endif %}
+</section>
+{% endblock %}

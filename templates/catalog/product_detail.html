@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | YourMarket{% endblock %}
+{% block content %}
+<section class="detail">
+  {% if product.photo %}<img src="{{ product.photo.url }}" alt="{{ product.name }}">{% else %}<div class="photo-placeholder">Product photo</div>{% endif %}
+  <div>
+    <p class="category">{{ product.category }}{% if product.brand %} · {{ product.brand }}{% endif %}</p>
+    <h1>{{ product.name }}</h1>
+    {% if product.sale_price and product.current_price == product.sale_price %}<p class="price"><del>€{{ product.price }}</del> €{{ product.current_price }}</p>{% else %}<p class="price">€{{ product.price }}</p>{% endif %}
+    <p>{{ product.description|linebreaks }}</p>
+    <p>Available stock: {{ product.stock_quantity }}</p>
+    {% if product.stock_quantity > 0 %}
+    <form method="post" action="{% url 'catalog:cart_add' product.pk %}" class="buy-form">
+      {% csrf_token %}<label>Quantity <input type="number" name="quantity" value="1" min="1" max="{{ product.stock_quantity }}"></label>
+      <button type="submit">Add to cart</button>
+    </form>
+    {% else %}<p class="notice">Currently out of stock.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

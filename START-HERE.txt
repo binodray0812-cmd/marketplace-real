@@ -1,0 +1,11 @@
+YOURMARKET - REAL WEBSITE FOUNDATION
+
+This folder contains a custom Django website foundation. It uses a database for products and includes a protected admin sign-in.
+
+The public pages show products saved in the database. The admin area lets the owner add and edit products, prices, stock, categories and photos.
+
+Before this can run, Django and Pillow must be installed. The setup script will create a private local environment, install those packages, create the database and ask you to make an admin login. It does not publish the site online.
+
+The first version does not yet include customer checkout, real payments, seller payouts, or an app. Those are later development steps.
+
+Do not put real customer information or payment details into an unfinished site.

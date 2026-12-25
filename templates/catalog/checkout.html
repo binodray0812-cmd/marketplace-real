@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Checkout | YourMarket{% endblock %}
+{% block content %}
+<section class="section narrow">
+  <p class="eyebrow">Almost there</p><h1>Delivery details</h1>
+  <p class="notice">This checkout currently records an order request. Card payment and shipping rates are not connected yet, so no payment will be taken.</p>
+  <form method="post" class="checkout-form">{% csrf_token %}{{ form.as_p }}<button type="submit">Place order request · €{{ total|floatformat:2 }}</button></form>
+  <h2>Order summary</h2>{% for row in items %}<p>{{ row.quantity }} × {{ row.product.name }} — €{{ row.line_total|floatformat:2 }}</p>{% endfor %}
+</section>
+{% endblock %}
