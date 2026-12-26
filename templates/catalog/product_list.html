@@ -1,33 +1,65 @@
 {% extends "base.html" %}
-{% block title %}YourMarket | Products{% endblock %}
+{% block title %}{{ store_settings.site_name|default:'YourMarket' }} | Shop{% endblock %}
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">A marketplace from Portugal</p>
-  <h1>{{ store_settings.tagline|default:'Find things you love' }}</h1>
-  <p>Browse products from your store.</p>
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> A considered collection for the world</p>
+    <h1>{{ store_settings.tagline|default:'A thoughtful edit for everyday life' }}</h1>
+    <p class="hero-description">Discover thoughtful finds for beauty, style, home and everyday living.</p>
+    <a class="hero-cta" href="#collection">Explore the collection <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-disc art-disc-back"></div>
+    <div class="art-disc art-disc-front"><span>GOOD<br>THINGS<br>GATHERED</span></div>
+    <span class="art-caption">WORLDWIDE <i>—</i> CURATED WITH CARE</span>
+    <span class="art-index">01 / 04</span>
+  </div>
 </section>
-<section class="section">
-  <h2>Shop by category</h2>
+<section class="section category-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">THE EDIT</p><h2>Explore by category</h2></div>
+    <p class="section-note">A little something for every part of your day.</p>
+  </div>
   <nav class="categories" aria-label="Product categories">
-    <a href="/">All products</a>
-    {% for key, label in categories %}
-      <a href="/?category={{ key }}">{{ label }}</a>
-    {% endfor %}
+    <a class="category-pill category-all" href="/"><span class="pill-number">01</span> All products <span class="pill-arrow">↗</span></a>
+    {% if categories %}
+      {% for key, label in categories %}
+        <a class="category-pill" href="/?category={{ key }}"><span class="pill-number">0{{ forloop.counter|add:1 }}</span> {{ label }} <span class="pill-arrow">↗</span></a>
+      {% endfor %}
+    {% else %}
+      <a class="category-pill" href="/?category=beauty"><span class="pill-number">02</span> Beauty <span class="pill-arrow">↗</span></a>
+      <a class="category-pill" href="/?category=clothing"><span class="pill-number">03</span> Clothing <span class="pill-arrow">↗</span></a>
+      <a class="category-pill" href="/?category=shoes"><span class="pill-number">04</span> Shoes <span class="pill-arrow">↗</span></a>
+      <a class="category-pill" href="/?category=home"><span class="pill-number">05</span> Home <span class="pill-arrow">↗</span></a>
+    {% endif %}
   </nav>
 </section>
-<section class="section">
-  <h2>Products</h2>
+<section class="section collection-section" id="collection">
+  <div class="section-heading collection-heading">
+    <div><p class="eyebrow">MADE FOR YOUR EVERYDAY</p><h2>Latest finds</h2></div>
+    <span class="collection-count">{{ products|length }} items</span>
+  </div>
   <div class="grid">
     {% for product in products %}
     <article class="card">
-      {% if product.photo %}<img src="{{ product.photo.url }}" alt="{{ product.name }}">{% else %}<div class="photo-placeholder">Product photo</div>{% endif %}
-      <p class="category">{{ product.category }}{% if product.brand %} · {{ product.brand }}{% endif %}</p>
-      <h3><a href="{% url 'catalog:product_detail' product.pk %}">{{ product.name }}</a></h3>
-      {% if product.sale_price and product.current_price == product.sale_price %}<p class="price"><del>€{{ product.price }}</del> €{{ product.current_price }}</p>{% else %}<p class="price">€{{ product.price }}</p>{% endif %}
-      <p>{{ product.description|truncatewords:18 }}</p>
+      <a class="card-image-link" href="{% url 'catalog:product_detail' product.pk %}">
+        {% if product.photo %}<img src="{{ product.photo.url }}" alt="{{ product.name }}">{% else %}<div class="photo-placeholder"><span>{{ product.category|upper }}</span><b>Image coming soon</b></div>{% endif %}
+        {% if product.sale_price and product.current_price == product.sale_price %}<span class="sale-badge">Special price</span>{% endif %}
+      </a>
+      <div class="card-body">
+        <p class="category">{{ product.category }}{% if product.brand %}<span class="category-separator">/</span>{{ product.brand }}{% endif %}</p>
+        <h3><a href="{% url 'catalog:product_detail' product.pk %}">{{ product.name }}</a></h3>
+        <p class="card-description">{{ product.description|truncatewords:18 }}</p>
+        {% if product.sale_price and product.current_price == product.sale_price %}<p class="price"><del>€{{ product.price }}</del> <strong>€{{ product.current_price }}</strong></p>{% else %}<p class="price">€{{ product.price }}</p>{% endif %}
+      </div>
     </article>
     {% empty %}
-    <p>No products are listed yet. Add one through Store admin.</p>
+    <div class="empty-state">
+      <span class="empty-kicker">THE FIRST EDIT</span>
+      <div class="empty-symbol" aria-hidden="true">✳</div>
+      <h3>Your collection is taking shape.</h3>
+      <p>We’re preparing the first selection. Check back soon for new finds.</p>
+    </div>
     {% endfor %}
   </div>
 </section>

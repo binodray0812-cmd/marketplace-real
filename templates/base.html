@@ -3,20 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b31">
   <title>{% block title %}{{ store_settings.site_name|default:'YourMarket' }}{% endblock %}</title>
-  <link rel="stylesheet" href="/static/site.css">
+  <link rel="stylesheet" href="/static/site.css?v=2">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/">{{ store_settings.site_name|default:'YourMarket' }}</a>
-    <form class="search" action="/" method="get">
-      <input type="search" name="q" value="{{ query|default:'' }}" placeholder="Search products" aria-label="Search products">
-      <button type="submit">Search</button>
+    <a class="brand" href="/" aria-label="{{ store_settings.site_name|default:'YourMarket' }} home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">{{ store_settings.site_name|default:'YourMarket' }}</span>
+    </a>
+    <form class="search" action="/" method="get" role="search">
+      <input type="search" name="q" value="{{ query|default:'' }}" placeholder="Search the collection" aria-label="Search products">
+      <button type="submit" aria-label="Search">⌕</button>
     </form>
-    <nav class="header-links"><a href="{% url 'catalog:cart' %}">Cart</a><a class="admin-link" href="/admin/">Store admin</a></nav>
+    <nav class="header-links" aria-label="Main navigation">
+      <a class="admin-link" href="/admin/">Manage</a>
+      <a class="cart-link" href="{% url 'catalog:cart' %}"><span class="cart-icon" aria-hidden="true"></span> Cart</a>
+    </nav>
   </header>
   {% if store_settings.announcement %}<aside class="announcement">{{ store_settings.announcement }}</aside>{% endif %}
   <main>{% block content %}{% endblock %}</main>
-  <footer>{{ store_settings.site_name|default:'YourMarket' }} · Portugal{% if store_settings.contact_email %} · {{ store_settings.contact_email }}{% endif %}</footer>
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="footer-mark" aria-hidden="true">A</span>
+      <div><strong>{{ store_settings.site_name|default:'YourMarket' }}</strong><span>Thoughtful finds, chosen with care.</span></div>
+    </div>
+    <p>For shoppers everywhere{% if store_settings.contact_email %}<span class="footer-divider">·</span><a href="mailto:{{ store_settings.contact_email }}">{{ store_settings.contact_email }}</a>{% endif %}</p>
+    <small>© {% now "Y" %} {{ store_settings.site_name|default:'YourMarket' }}</small>
+  </footer>
 </body>
 </html>
