@@ -1,14 +1,15 @@
 :root {
-  --ink: #1c2923;
-  --muted: #788078;
-  --forest: #183e32;
-  --forest-deep: #102d25;
-  --copper: #bd8057;
-  --paper: #f7f5ef;
-  --cream: #efece3;
-  --white: #fffefa;
-  --line: #e5e1d7;
-  --shadow: 0 18px 48px rgba(29, 42, 34, .08);
+  :root {
+  --ink: #1e293b;
+  --muted: #64748b;
+  --forest: #1e3a8a;      /* Royal Navy */
+  --forest-deep: #172554; /* Deep Navy */
+  --copper: #d97706;      /* Warm Amber/Gold */
+  --paper: #f8fafc;
+  --cream: #f1f5f9;
+  --white: #ffffff;
+  --line: #e2e8f0;
+  --shadow: 0 18px 48px rgba(15, 23, 42, .08);
 }
 
 * { box-sizing: border-box; }
