@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}{{ store_settings.site_name|default:'YourMarket' }} | Shop{% endblock %}
+{% block title %}{{ store_settings.site_name|default:'Rikramart' }} | Online Marketplace{% endblock %}
 {% block content %}
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow"><span class="eyebrow-dot"></span> A considered collection for the world</p>
-    <h1>{{ store_settings.tagline|default:'A thoughtful edit for everyday life' }}</h1>
-    <p class="hero-description">Discover thoughtful finds for beauty, style, home and everyday living.</p>
-    <a class="hero-cta" href="#collection">Explore the collection <span aria-hidden="true">↗</span></a>
+    <p class="eyebrow"><span class="eyebrow-dot"></span> RIKRAMART OFFICIAL STORE · PORTUGAL & WORLDWIDE</p>
+    <h1>{{ store_settings.tagline|default:'Welcome to Rikramart — Curated with Love for You' }}</h1>
+    <p class="hero-description">Every item in our store is chosen with care to bring comfort, joy, and unbeatable everyday deals straight to your doorstep.</p>
+    <a class="hero-cta" href="#collection">Shop Today's Deals <span aria-hidden="true">↗</span></a>
   </div>
   <div class="hero-art" aria-hidden="true">
     <div class="art-disc art-disc-back"></div>
@@ -17,8 +17,8 @@
 </section>
 <section class="section category-section">
   <div class="section-heading">
-    <div><p class="eyebrow">THE EDIT</p><h2>Explore by category</h2></div>
-    <p class="section-note">A little something for every part of your day.</p>
+    <div><p class="eyebrow">DEPARTMENTS</p><h2>Shop by category</h2></div>
+    <p class="section-note">Top deals across every department.</p>
   </div>
   <nav class="categories" aria-label="Product categories">
     <a class="category-pill category-all" href="/"><span class="pill-number">01</span> All products <span class="pill-arrow">↗</span></a>
@@ -36,7 +36,7 @@
 </section>
 <section class="section collection-section" id="collection">
   <div class="section-heading collection-heading">
-    <div><p class="eyebrow">MADE FOR YOUR EVERYDAY</p><h2>Latest finds</h2></div>
+    <div><p class="eyebrow">FEATURED DEALS</p><h2>Latest finds</h2></div>
     <span class="collection-count">{{ products|length }} items</span>
   </div>
   <div class="grid">
@@ -55,10 +55,10 @@
     </article>
     {% empty %}
     <div class="empty-state">
-      <span class="empty-kicker">THE FIRST EDIT</span>
+      <span class="empty-kicker">RIKRAMART CATALOG</span>
       <div class="empty-symbol" aria-hidden="true">✳</div>
-      <h3>Your collection is taking shape.</h3>
-      <p>We’re preparing the first selection. Check back soon for new finds.</p>
+      <h3>New deals are arriving soon.</h3>
+      <p>We’re preparing our first selection of curated products. Check back soon for new finds.</p>
     </div>
     {% endfor %}
   </div>
