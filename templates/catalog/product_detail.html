@@ -1,14 +1,18 @@
 {% extends "base.html" %}
-{% block title %}{{ product.name }} | YourMarket{% endblock %}
+{% block title %}{{ product.name }} | {{ store_settings.site_name|default:'Rikramart' }}{% endblock %}
+{% block meta_description %}{{ product.name }}{% if product.brand %} by {{ product.brand }}{% endif %} at €{{ product.current_price }}. {{ product.description|striptags|truncatechars:145 }}{% endblock %}
+{% block og_title %}{{ product.name }} | {{ store_settings.site_name|default:'Rikramart' }}{% endblock %}
 {% block content %}
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{% url 'catalog:product_list' %}">Shop</a><span aria-hidden="true">/</span><a href="/?category={{ product.category|urlencode }}">{{ product.category }}</a><span aria-hidden="true">/</span><span>{{ product.name }}</span></nav>
 <section class="detail">
   {% if product.photo %}<img src="{{ product.photo.url }}" alt="{{ product.name }}">{% else %}<div class="photo-placeholder">Product photo</div>{% endif %}
-  <div>
+  <div class="detail-copy">
     <p class="category">{{ product.category }}{% if product.brand %} · {{ product.brand }}{% endif %}</p>
     <h1>{{ product.name }}</h1>
     {% if product.sale_price and product.current_price == product.sale_price %}<p class="price"><del>€{{ product.price }}</del> €{{ product.current_price }}</p>{% else %}<p class="price">€{{ product.price }}</p>{% endif %}
     <p>{{ product.description|linebreaks }}</p>
-    <p>Available stock: {{ product.stock_quantity }}</p>
+    {% if product.stock_quantity > 0 %}<p class="stock-note">In stock{% if product.stock_quantity < 5 %} · Only {{ product.stock_quantity }} left{% endif %}</p>{% else %}<p class="stock-note sold-out">Currently unavailable</p>{% endif %}
+    {% if store_settings.shipping_message %}<p class="shipping-note">{{ store_settings.shipping_message }}</p>{% endif %}
     {% if product.stock_quantity > 0 %}
     <form method="post" action="{% url 'catalog:cart_add' product.pk %}" class="buy-form">
       {% csrf_token %}<label>Quantity <input type="number" name="quantity" value="1" min="1" max="{{ product.stock_quantity }}"></label>

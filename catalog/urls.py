@@ -1,8 +1,11 @@
 from django.urls import path
+from django.contrib.sitemaps.views import sitemap
 from . import views
 
 app_name = "catalog"
 urlpatterns = [
+    path("robots.txt", views.robots_txt, name="robots"),
+    path("sitemap.xml", sitemap, {"sitemaps": {"store": views.StoreSitemap}}, name="sitemap"),
     path("", views.product_list, name="product_list"),
     path("product/<int:pk>/", views.product_detail, name="product_detail"),
     path("cart/", views.cart_view, name="cart"),

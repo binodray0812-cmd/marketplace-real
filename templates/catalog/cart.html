@@ -1,12 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Your cart | YourMarket{% endblock %}
+{% block title %}Your cart | {{ store_settings.site_name|default:'Rikramart' }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
 {% block content %}
 <section class="section narrow">
   <p class="eyebrow">Your shopping</p><h1>Shopping cart</h1>
   {% if items %}
     {% for row in items %}
     <article class="cart-row">
-      <div><h2><a href="{% url 'catalog:product_detail' row.product.pk %}">{{ row.product.name }}</a></h2><p>€{{ row.product.price }} each</p></div>
+      <div><h2><a href="{% url 'catalog:product_detail' row.product.pk %}">{{ row.product.name }}</a></h2><p>€{{ row.product.current_price }} each</p></div>
       <form method="post" action="{% url 'catalog:cart_update' row.product.pk %}" class="quantity-form">
         {% csrf_token %}<label>Quantity <input type="number" name="quantity" value="{{ row.quantity }}" min="0" max="{{ row.product.stock_quantity }}"></label><button type="submit">Update</button>
       </form>

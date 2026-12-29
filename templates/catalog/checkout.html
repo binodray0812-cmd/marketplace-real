@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Checkout | YourMarket{% endblock %}
+{% block title %}Checkout | {{ store_settings.site_name|default:'Rikramart' }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
 {% block content %}
 <section class="section narrow">
   <p class="eyebrow">Almost there</p><h1>Delivery details</h1>

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Order request received | YourMarket{% endblock %}
+{% block title %}Order request received | {{ store_settings.site_name|default:'Rikramart' }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
 {% block content %}
 <section class="section narrow">
   <p class="eyebrow">Order request</p><h1>Thank you, {{ order.customer_name }}.</h1>

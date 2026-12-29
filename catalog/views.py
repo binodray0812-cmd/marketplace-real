@@ -1,9 +1,44 @@
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from django import forms
-from django.db.models import Q
+from django.contrib.sitemaps import Sitemap
+from django.db.models import Case, DecimalField, F, Q, When
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 from .models import Order, OrderItem, Product
+
+
+class StoreSitemap(Sitemap):
+    changefreq = "weekly"
+    priority = 0.8
+
+    def items(self):
+        return ["home", *Product.objects.filter(is_active=True).order_by("-updated_at")]
+
+    def location(self, item):
+        if item == "home":
+            return reverse("catalog:product_list")
+        return reverse("catalog:product_detail", kwargs={"pk": item.pk})
+
+    def lastmod(self, item):
+        return None if item == "home" else item.updated_at
+
+
+def robots_txt(request):
+    sitemap_url = request.build_absolute_uri(reverse("catalog:sitemap"))
+    content = "\n".join((
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /admin/",
+        "Disallow: /cart/",
+        "Disallow: /checkout/",
+        "Disallow: /order/",
+        f"Sitemap: {sitemap_url}",
+        "",
+    ))
+    return HttpResponse(content, content_type="text/plain; charset=utf-8")
 
 
 class CheckoutForm(forms.Form):
@@ -37,21 +72,81 @@ def get_cart(request):
 
 def store_settings_context(request):
     from .models import StoreSettings
-    return {"store_settings": StoreSettings.objects.filter(pk=1).first()}
+    cart = request.session.get("cart", {})
+    cart_count = sum(max(0, min(int(quantity), 99)) for quantity in cart.values() if str(quantity).isdigit())
+    return {"store_settings": StoreSettings.objects.filter(pk=1).first(), "cart_count": cart_count}
 
 def product_list(request):
-    products = Product.objects.filter(is_active=True)
+    now = timezone.now()
+    active_sale = Q(sale_price__lt=F("price")) & (Q(sale_starts_at__isnull=True) | Q(sale_starts_at__lte=now)) & (Q(sale_ends_at__isnull=True) | Q(sale_ends_at__gt=now))
+    products = Product.objects.filter(is_active=True).annotate(
+        listing_price=Case(
+            When(active_sale, then=F("sale_price")),
+            default=F("price"),
+            output_field=DecimalField(max_digits=10, decimal_places=2),
+        )
+    )
     query = request.GET.get("q", "").strip()
     category = request.GET.get("category", "").strip()
+    sort = request.GET.get("sort", "featured")
+    min_price = request.GET.get("min_price", "").strip()
+    max_price = request.GET.get("max_price", "").strip()
+    in_stock = request.GET.get("in_stock") == "1"
     if query:
-        products = products.filter(Q(name__icontains=query) | Q(description__icontains=query))
+        products = products.filter(Q(name__icontains=query) | Q(brand__icontains=query) | Q(category__icontains=query) | Q(description__icontains=query))
     if category:
         products = products.filter(category=category)
+    if in_stock:
+        products = products.filter(stock_quantity__gt=0)
+    def parse_price(raw_value):
+        if not raw_value:
+            return None
+        try:
+            value = Decimal(raw_value)
+        except (InvalidOperation, ValueError):
+            return None
+        return value if value.is_finite() and value >= 0 else None
+
+    min_value = parse_price(min_price)
+    max_value = parse_price(max_price)
+    if min_price and min_value is None:
+        min_price = ""
+    if max_price and max_value is None:
+        max_price = ""
+    if min_value is not None:
+        products = products.filter(listing_price__gte=min_value)
+    if max_value is not None:
+        products = products.filter(listing_price__lte=max_value)
+    sort_options = {
+        "featured": ("-is_featured", "-created_at", "name"),
+        "newest": ("-created_at", "name"),
+        "price_low": ("listing_price", "name"),
+        "price_high": ("-listing_price", "name"),
+        "name": ("name",),
+    }
+    if sort not in sort_options:
+        sort = "featured"
+    products = products.order_by(*sort_options[sort])
+    categories = [(value, value) for value in Product.objects.filter(is_active=True).order_by().values_list("category", flat=True).distinct()]
+    if not categories:
+        categories = [
+            ("beauty", "Beauty & skincare"),
+            ("korean beauty", "Korean beauty"),
+            ("clothing", "Clothing"),
+            ("shoes", "Shoes"),
+            ("home", "Home & living"),
+            ("electronics", "Electronics"),
+            ("accessories", "Accessories"),
+        ]
     return render(request, "catalog/product_list.html", {
         "products": products,
         "query": query,
         "category": category,
-        "categories": [(value, value) for value in Product.objects.filter(is_active=True).order_by().values_list("category", flat=True).distinct()],
+        "sort": sort,
+        "min_price": min_price,
+        "max_price": max_price,
+        "in_stock": in_stock,
+        "categories": categories,
     })
 
 def product_detail(request, pk):

@@ -1,0 +1,21 @@
+RIKRAMART - GOOGLE SEARCH SETUP
+
+After deploying the project:
+
+1. Open /robots.txt and /sitemap.xml on the public store address. Both should
+   load without a Not Found response.
+2. Add real products in /admin/ with accurate product names, prices, details,
+   stock, and photos. The catalog preview artwork is illustrative only and is
+   not a product listing.
+3. Add the exact public URL as a URL-prefix property in Google Search Console,
+   verify ownership, then submit /sitemap.xml.
+4. Use Search Console URL Inspection to request indexing for the home page and
+   important product pages.
+
+The current public address is rikramart-com.onrender.com. rikramart.com is a
+different address. If you own that domain and want to use it, connect it as a
+custom domain in Render, follow the DNS instructions, then add that address to
+Search Console and submit its sitemap.
+
+A sitemap helps Google discover URLs but does not guarantee indexing or search
+placement. Google may take days or weeks to crawl new pages.
