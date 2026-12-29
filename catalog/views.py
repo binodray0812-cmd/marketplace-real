@@ -1,6 +1,8 @@
 from decimal import Decimal, InvalidOperation
 from django import forms
 from django.contrib.sitemaps import Sitemap
+from django.conf import settings
+from django.db import transaction
 from django.db.models import Case, DecimalField, F, Q, When
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -8,6 +10,8 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils import timezone
 from django.views.decorators.http import require_POST
+from django.views.decorators.csrf import csrf_exempt
+import stripe
 from .models import Order, OrderItem, Product
 
 
@@ -208,7 +212,10 @@ def cart_add(request, pk):
 
 def cart_view(request):
     items, total, count = get_cart(request)
-    return render(request, "catalog/cart.html", {"items": items, "total": total, "cart_count": count})
+    return render(request, "catalog/cart.html", {
+        "items": items, "total": total, "cart_count": count,
+        "payment_ready": bool(settings.STRIPE_SECRET_KEY and settings.STRIPE_WEBHOOK_SECRET),
+    })
 
 
 @require_POST
@@ -235,18 +242,122 @@ def checkout(request):
         return redirect("catalog:cart")
     form = CheckoutForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        order = Order.objects.create(**form.cleaned_data)
-        OrderItem.objects.bulk_create([
-            OrderItem(order=order, product=row["product"], product_name=row["product"].name,
-                      unit_price=row["product"].current_price, quantity=row["quantity"])
-            for row in items
-        ])
-        request.session["cart"] = {}
-        request.session.modified = True
-        return redirect("catalog:order_confirmation", reference=order.reference)
-    return render(request, "catalog/checkout.html", {"form": form, "items": items, "total": total})
+        if not (settings.STRIPE_SECRET_KEY and settings.STRIPE_WEBHOOK_SECRET):
+            return render(request, "catalog/checkout.html", {
+                "form": form, "items": items, "total": total, "payment_ready": False,
+            })
+        stripe.api_key = settings.STRIPE_SECRET_KEY
+        try:
+            with transaction.atomic():
+                product_ids = [row["product"].pk for row in items]
+                locked = {
+                    product.pk: product
+                    for product in Product.objects.select_for_update().filter(pk__in=product_ids, is_active=True)
+                }
+                if len(locked) != len(product_ids) or any(
+                    locked[row["product"].pk].stock_quantity < row["quantity"] for row in items
+                ):
+                    form.add_error(None, "A product in your cart is no longer available in that quantity. Please update your cart.")
+                    return render(request, "catalog/checkout.html", {
+                        "form": form, "items": items, "total": total, "payment_ready": True,
+                    })
+                order = Order.objects.create(**form.cleaned_data, inventory_reserved=True)
+                order_items = []
+                for row in items:
+                    product = locked[row["product"].pk]
+                    unit_price = product.current_price
+                    order_items.append(OrderItem(
+                        order=order, product=product, product_name=product.name,
+                        unit_price=unit_price, quantity=row["quantity"],
+                    ))
+                    product.stock_quantity -= row["quantity"]
+                    product.save(update_fields=["stock_quantity"])
+                OrderItem.objects.bulk_create(order_items)
+                session = stripe.checkout.Session.create(
+                    mode="payment",
+                    payment_method_types=["card"],
+                    line_items=[{
+                        "price_data": {
+                            "currency": "eur",
+                            "product_data": {"name": item.product_name},
+                            "unit_amount": int(item.unit_price * 100),
+                        },
+                        "quantity": item.quantity,
+                    } for item in order_items],
+                    customer_email=order.email,
+                    client_reference_id=str(order.reference),
+                    metadata={"order_reference": str(order.reference)},
+                    success_url=request.build_absolute_uri(reverse("catalog:order_confirmation", kwargs={"reference": order.reference})) + "?session_id={CHECKOUT_SESSION_ID}",
+                    cancel_url=request.build_absolute_uri(reverse("catalog:order_confirmation", kwargs={"reference": order.reference})) + "?cancelled=1",
+                )
+                order.stripe_session_id = session.id
+                order.save(update_fields=["stripe_session_id"])
+            return redirect(session.url)
+        except stripe.StripeError:
+            if "order" in locals():
+                with transaction.atomic():
+                    failed_order = Order.objects.select_for_update().filter(pk=order.pk, payment_status="pending").first()
+                    if failed_order and failed_order.inventory_reserved:
+                        for item in failed_order.items.select_related("product"):
+                            if item.product_id:
+                                Product.objects.filter(pk=item.product_id).update(stock_quantity=F("stock_quantity") + item.quantity)
+                        failed_order.inventory_reserved = False
+                        failed_order.payment_status = "failed"
+                        failed_order.status = "cancelled"
+                        failed_order.save(update_fields=["inventory_reserved", "payment_status", "status"])
+            return render(request, "catalog/checkout.html", {
+                "form": form, "items": items, "total": total, "payment_ready": True,
+                "payment_error": "We couldn't connect to secure card checkout. No charge was taken. Please try again later.",
+            })
+    return render(request, "catalog/checkout.html", {
+        "form": form, "items": items, "total": total,
+        "payment_ready": bool(settings.STRIPE_SECRET_KEY and settings.STRIPE_WEBHOOK_SECRET),
+    })
+
+
+@csrf_exempt
+@require_POST
+def stripe_webhook(request):
+    if not settings.STRIPE_WEBHOOK_SECRET:
+        return HttpResponse(status=503)
+    try:
+        event = stripe.Webhook.construct_event(
+            request.body, request.headers.get("Stripe-Signature", ""), settings.STRIPE_WEBHOOK_SECRET,
+        )
+    except (ValueError, stripe.SignatureVerificationError):
+        return HttpResponse(status=400)
+
+    if event.type not in ("checkout.session.completed", "checkout.session.expired"):
+        return HttpResponse(status=200)
+    session = event.data.object
+    reference = (session.get("metadata") or {}).get("order_reference")
+    if not reference:
+        return HttpResponse(status=200)
+    with transaction.atomic():
+        order = Order.objects.select_for_update().filter(reference=reference).first()
+        if not order or order.stripe_session_id != session.get("id"):
+            return HttpResponse(status=200)
+        if event.type == "checkout.session.completed":
+            expected_amount = int(order.total * 100)
+            if session.get("payment_status") == "paid" and session.get("currency") == "eur" and session.get("amount_total") == expected_amount:
+                order.payment_status = "paid"
+                order.status = "confirmed"
+                order.inventory_reserved = False
+                order.save(update_fields=["payment_status", "status", "inventory_reserved"])
+        elif order.payment_status == "pending":
+            if order.inventory_reserved:
+                for item in order.items.select_related("product"):
+                    if item.product_id:
+                        Product.objects.filter(pk=item.product_id).update(stock_quantity=F("stock_quantity") + item.quantity)
+            order.inventory_reserved = False
+            order.payment_status = "cancelled"
+            order.status = "cancelled"
+            order.save(update_fields=["inventory_reserved", "payment_status", "status"])
+    return HttpResponse(status=200)
 
 
 def order_confirmation(request, reference):
     order = get_object_or_404(Order.objects.prefetch_related("items"), reference=reference)
-    return render(request, "catalog/order_confirmation.html", {"order": order})
+    return render(request, "catalog/order_confirmation.html", {
+        "order": order, "cancelled": request.GET.get("cancelled") == "1",
+    })

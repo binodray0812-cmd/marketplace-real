@@ -61,6 +61,15 @@ class Order(models.Model):
     country = models.CharField(max_length=80, default="Portugal")
     notes = models.TextField(blank=True)
     status = models.CharField(max_length=16, choices=STATUS_CHOICES, default="new")
+    PAYMENT_STATUS_CHOICES = [
+        ("pending", "Payment pending"),
+        ("paid", "Paid"),
+        ("failed", "Payment failed"),
+        ("cancelled", "Checkout expired"),
+    ]
+    payment_status = models.CharField(max_length=16, choices=PAYMENT_STATUS_CHOICES, default="pending")
+    stripe_session_id = models.CharField(max_length=255, blank=True, db_index=True)
+    inventory_reserved = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

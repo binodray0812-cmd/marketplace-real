@@ -23,10 +23,10 @@ class OrderItemInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ("short_reference", "customer_name", "email", "status", "created_at")
-    list_filter = ("status", "created_at", "country")
+    list_display = ("short_reference", "customer_name", "email", "payment_status", "status", "created_at")
+    list_filter = ("payment_status", "status", "created_at", "country")
     search_fields = ("customer_name", "email", "phone", "reference")
-    readonly_fields = ("reference", "created_at")
+    readonly_fields = ("reference", "created_at", "payment_status", "stripe_session_id")
     list_editable = ("status",)
     inlines = (OrderItemInline,)
 

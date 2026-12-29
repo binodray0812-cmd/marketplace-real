@@ -1,0 +1,20 @@
+Rikramart Stripe card checkout setup
+====================================
+
+The site uses Stripe-hosted checkout for card payments. Free delivery is included. Card numbers are entered on Stripe, not on Rikramart.
+
+Before enabling checkout
+------------------------
+1. Sign in to Stripe and use Test mode first.
+2. In Render, open the Rikramart web service and its Environment settings.
+3. Add STRIPE_SECRET_KEY with the Stripe test secret key (starts with sk_test_).
+4. In Stripe, add a webhook endpoint for:
+   https://rikramart-com.onrender.com/payments/stripe/webhook/
+5. Select checkout.session.completed and checkout.session.expired.
+6. Copy the endpoint's signing secret (starts with whsec_) into Render as STRIPE_WEBHOOK_SECRET.
+7. Save the environment changes and let Render redeploy.
+8. Place a test order and confirm it shows Paid in the Django admin Orders page.
+
+Keep both secret values in Render's private environment settings. Do not add them to source code, commit them, or send them in chat. Checkout stays unavailable until both values are present.
+
+When you are ready for real payments, switch Stripe to live mode and replace both values with the matching live secret and live webhook signing secret. Make sure to test again after switching.

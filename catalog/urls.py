@@ -14,5 +14,6 @@ urlpatterns = [
     path("cart/add/<int:pk>/", views.cart_add, name="cart_add"),
     path("cart/update/<int:pk>/", views.cart_update, name="cart_update"),
     path("checkout/", views.checkout, name="checkout"),
+    path("payments/stripe/webhook/", views.stripe_webhook, name="stripe_webhook"),
     path("order/<uuid:reference>/", views.order_confirmation, name="order_confirmation"),
 ]

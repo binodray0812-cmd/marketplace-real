@@ -15,7 +15,7 @@
     </article>
     {% endfor %}
     <div class="cart-total"><strong>Subtotal</strong><strong>€{{ total|floatformat:2 }}</strong></div>
-    <p class="muted">Delivery cost and payment details will be confirmed before a live launch.</p>
+    <p class="muted">Free delivery. {% if payment_ready %}Secure card payment is provided by Stripe.{% else %}Secure card checkout is being connected.{% endif %}</p>
     <a class="button" href="{% url 'catalog:checkout' %}">Continue to checkout</a>
   {% else %}<p>Your cart is empty.</p><a class="button" href="{% url 'catalog:product_list' %}">Browse products</a>{% endif %}
 </section>

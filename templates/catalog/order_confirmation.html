@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Order request received | {{ store_settings.site_name|default:'Rikramart' }}{% endblock %}
+{% block title %}Order status | {{ store_settings.site_name|default:'Rikramart' }}{% endblock %}
 {% block robots %}noindex,nofollow{% endblock %}
 {% block content %}
 <section class="section narrow">
-  <p class="eyebrow">Order request</p><h1>Thank you, {{ order.customer_name }}.</h1>
-  <p>Your request <strong>{{ order.reference|slice:":8" }}</strong> has been saved. The store owner still needs to confirm payment and delivery with you.</p>
+  <p class="eyebrow">Order status</p><h1>{% if order.payment_status == 'paid' %}Payment received{% elif cancelled %}Payment not completed{% else %}Confirming payment{% endif %}</h1>
+  <p>{% if order.payment_status == 'paid' %}Thank you, {{ order.customer_name }}. Your order{% elif cancelled %}Your order{% else %}We are checking the payment for order{% endif %} <strong>{{ order.reference|slice:":8" }}</strong>{% if order.payment_status == 'paid' %} is confirmed.{% elif cancelled %} was not paid. You can return to your cart and try again.{% else %} is waiting for Stripe to confirm the payment. Refresh this page shortly to see its status.{% endif %}</p>
   <p><strong>Total:</strong> €{{ order.total|floatformat:2 }}</p>
-  <p class="notice">This is not a paid or confirmed order. The website is not publicly launched yet.</p>
-  <a class="button" href="{% url 'catalog:product_list' %}">Return to products</a>
+  {% if order.payment_status != 'paid' %}<p class="notice">{% if cancelled %}No payment was taken.{% else %}Do not place another order while this payment is being checked.{% endif %}</p>{% endif %}
+  <a class="button" href="{% url 'catalog:product_list' %}">Return to store</a>
 </section>
 {% endblock %}
