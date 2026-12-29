@@ -13,6 +13,7 @@
     <p>{{ product.description|linebreaks }}</p>
     {% if product.stock_quantity > 0 %}<p class="stock-note">In stock{% if product.stock_quantity < 5 %} · Only {{ product.stock_quantity }} left{% endif %}</p>{% else %}<p class="stock-note sold-out">Currently unavailable</p>{% endif %}
     {% if store_settings.shipping_message %}<p class="shipping-note">{{ store_settings.shipping_message }}</p>{% endif %}
+    <form method="post" action="{% url 'catalog:wishlist_toggle' product.pk %}" class="detail-save">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="wishlist-toggle{% if product.pk in saved_product_ids %} is-saved{% endif %}" type="submit" aria-pressed="{% if product.pk in saved_product_ids %}true{% else %}false{% endif %}"><span aria-hidden="true">{% if product.pk in saved_product_ids %}♥{% else %}♡{% endif %}</span> {% if product.pk in saved_product_ids %}Saved{% else %}Save for later{% endif %}</button></form>
     {% if product.stock_quantity > 0 %}
     <form method="post" action="{% url 'catalog:cart_add' product.pk %}" class="buy-form">
       {% csrf_token %}<label>Quantity <input type="number" name="quantity" value="1" min="1" max="{{ product.stock_quantity }}"></label>

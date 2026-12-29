@@ -5,6 +5,7 @@ from django.db.models import Case, DecimalField, F, Q, When
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from .models import Order, OrderItem, Product
@@ -74,7 +75,14 @@ def store_settings_context(request):
     from .models import StoreSettings
     cart = request.session.get("cart", {})
     cart_count = sum(max(0, min(int(quantity), 99)) for quantity in cart.values() if str(quantity).isdigit())
-    return {"store_settings": StoreSettings.objects.filter(pk=1).first(), "cart_count": cart_count}
+    raw_saved = request.session.get("wishlist", [])
+    saved_ids = [int(value) for value in raw_saved if str(value).isdigit()] if isinstance(raw_saved, list) else []
+    wishlist_count = Product.objects.filter(is_active=True, pk__in=saved_ids).count() if saved_ids else 0
+    return {
+        "store_settings": StoreSettings.objects.filter(pk=1).first(),
+        "cart_count": cart_count,
+        "wishlist_count": wishlist_count,
+    }
 
 def product_list(request):
     now = timezone.now()
@@ -147,11 +155,41 @@ def product_list(request):
         "max_price": max_price,
         "in_stock": in_stock,
         "categories": categories,
+        "saved_product_ids": {
+            int(value) for value in request.session.get("wishlist", [])
+            if str(value).isdigit()
+        } if isinstance(request.session.get("wishlist", []), list) else set(),
     })
 
 def product_detail(request, pk):
     product = get_object_or_404(Product, pk=pk, is_active=True)
-    return render(request, "catalog/product_detail.html", {"product": product})
+    raw_saved = request.session.get("wishlist", [])
+    saved_product_ids = {int(value) for value in raw_saved if str(value).isdigit()} if isinstance(raw_saved, list) else set()
+    return render(request, "catalog/product_detail.html", {"product": product, "saved_product_ids": saved_product_ids})
+
+
+def wishlist_view(request):
+    raw_saved = request.session.get("wishlist", [])
+    saved_ids = [int(value) for value in raw_saved if str(value).isdigit()] if isinstance(raw_saved, list) else []
+    products = Product.objects.filter(is_active=True, pk__in=saved_ids).order_by("name")
+    return render(request, "catalog/wishlist.html", {"products": products})
+
+
+@require_POST
+def wishlist_toggle(request, pk):
+    product = get_object_or_404(Product, pk=pk, is_active=True)
+    raw_saved = request.session.get("wishlist", [])
+    saved_ids = [str(value) for value in raw_saved if str(value).isdigit()] if isinstance(raw_saved, list) else []
+    product_id = str(product.pk)
+    if product_id in saved_ids:
+        saved_ids.remove(product_id)
+    else:
+        saved_ids.append(product_id)
+    request.session["wishlist"] = saved_ids
+    next_url = request.POST.get("next", "")
+    if not url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+        next_url = reverse("catalog:wishlist")
+    return redirect(next_url)
 
 
 @require_POST

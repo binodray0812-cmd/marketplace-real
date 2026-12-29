@@ -248,3 +248,36 @@ button:hover, .button:hover {
   .preview-copy h3 { font-size: .88rem; }
   .preview-copy > p:last-child { min-height: 0; font-size: .62rem; }
 }
+
+/* Saved items */
+.topbar { display: grid; grid-template-columns: minmax(145px,1fr) minmax(240px,2fr) minmax(215px,1.35fr); align-items: center; gap: 18px; }
+.header-links { display: flex; align-items: center; justify-content: flex-end; gap: 13px; white-space: nowrap; }
+.header-links a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.saved-link > span:first-child { color: var(--copper); font-size: 1.15rem; line-height: 1; }
+.card-image-wrap { position: relative; }
+.wishlist-form { position: absolute; z-index: 4; top: 10px; right: 10px; margin: 0; }
+.wishlist-toggle { min-width: 38px; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 10px; border: 1px solid rgba(15,17,17,.15); border-radius: 999px; color: var(--ink); background: rgba(255,255,255,.96); font-size: .75rem; cursor: pointer; }
+.wishlist-toggle:hover { background: #fff7ec; }
+.wishlist-toggle > span { color: #a8473e; font-size: 1.2rem; line-height: 1; }
+.wishlist-toggle.is-saved { color: #8f2f28; background: #fff4f1; }
+.detail-save { margin: 16px 0; }
+.saved-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.saved-actions .remove-saved { padding: 9px 13px; border-color: var(--line); color: var(--ink); background: var(--white); }
+.saved-actions .remove-saved:hover { border-color: var(--copper); background: #fff7ec; }
+.wishlist-page h1 { margin: 0; font-size: clamp(1.7rem,3vw,2.4rem); }
+@media (max-width: 900px) {
+  .topbar { grid-template-columns: 1fr auto; gap: 12px 20px; }
+  .search { grid-column: 1 / -1; grid-row: 2; }
+  .header-links { gap: 10px; }
+}
+@media (max-width: 600px) {
+  .topbar { grid-template-columns: 1fr auto; }
+  .header-links { gap: 8px; font-size: .76rem; }
+  .admin-link { display: none !important; }
+  .saved-link { gap: 4px !important; }
+  .wishlist-form { top: 7px; right: 7px; }
+  .wishlist-toggle { min-width: 34px; min-height: 34px; }
+  .saved-actions { align-items: stretch; }
+  .saved-actions form { flex: 1; }
+  .saved-actions form button { width: 100%; }
+}

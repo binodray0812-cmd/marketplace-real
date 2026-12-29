@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Saved items | {{ store_settings.site_name|default:'Rikramart' }}{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block content %}
+<section class="section narrow wishlist-page">
+  <p class="eyebrow">YOUR SHORTLIST</p>
+  <div class="section-heading"><div><h1>Saved items</h1><p class="section-note">Keep products here while you decide.</p></div><span class="collection-count">{{ products|length }} item{{ products|length|pluralize }}</span></div>
+  <div class="grid">
+    {% for product in products %}
+    <article class="card">
+      <a class="card-image-link" href="{% url 'catalog:product_detail' product.pk %}">
+        {% if product.photo %}<img src="{{ product.photo.url }}" alt="{{ product.name }}">{% else %}<div class="photo-placeholder"><span>{{ product.category|upper }}</span><b>Image coming soon</b></div>{% endif %}
+      </a>
+      <div class="card-body">
+        <p class="category">{{ product.category }}{% if product.brand %}<span class="category-separator">/</span>{{ product.brand }}{% endif %}</p>
+        <h3><a href="{% url 'catalog:product_detail' product.pk %}">{{ product.name }}</a></h3>
+        {% if product.sale_price and product.current_price == product.sale_price %}<p class="price"><del>€{{ product.price }}</del> <strong>€{{ product.current_price }}</strong></p>{% else %}<p class="price">€{{ product.current_price }}</p>{% endif %}
+        <div class="saved-actions">
+          {% if product.stock_quantity > 0 %}<form method="post" action="{% url 'catalog:cart_add' product.pk %}">{% csrf_token %}<button type="submit">Add to cart</button></form>{% else %}<span class="stock-note sold-out">Currently unavailable</span>{% endif %}
+          <form method="post" action="{% url 'catalog:wishlist_toggle' product.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'catalog:wishlist' %}"><button class="remove-saved" type="submit">Remove</button></form>
+        </div>
+      </div>
+    </article>
+    {% empty %}
+    <div class="empty-state">
+      <span class="empty-kicker">YOUR SHORTLIST</span>
+      <div class="empty-symbol" aria-hidden="true">♡</div>
+      <h3>No saved items yet.</h3>
+      <p>Save products from the catalog and they’ll show up here.</p>
+      <a class="button" href="{% url 'catalog:product_list' %}">Browse the catalog</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

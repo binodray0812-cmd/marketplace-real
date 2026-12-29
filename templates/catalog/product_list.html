@@ -107,11 +107,14 @@
   <div class="grid">
     {% for product in products %}
     <article class="card">
-      <a class="card-image-link" href="{% url 'catalog:product_detail' product.pk %}">
-        {% if product.photo %}<img src="{{ product.photo.url }}" alt="{{ product.name }}">{% else %}<div class="photo-placeholder"><span>{{ product.category|upper }}</span><b>Image coming soon</b></div>{% endif %}
-        {% if product.sale_price and product.current_price == product.sale_price %}<span class="sale-badge">Special price</span>{% endif %}
-        {% if product.is_featured %}<span class="featured-badge">Featured</span>{% endif %}
-      </a>
+      <div class="card-image-wrap">
+        <a class="card-image-link" href="{% url 'catalog:product_detail' product.pk %}">
+          {% if product.photo %}<img src="{{ product.photo.url }}" alt="{{ product.name }}">{% else %}<div class="photo-placeholder"><span>{{ product.category|upper }}</span><b>Image coming soon</b></div>{% endif %}
+          {% if product.sale_price and product.current_price == product.sale_price %}<span class="sale-badge">Special price</span>{% endif %}
+          {% if product.is_featured %}<span class="featured-badge">Featured</span>{% endif %}
+        </a>
+        <form method="post" action="{% url 'catalog:wishlist_toggle' product.pk %}" class="wishlist-form">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="wishlist-toggle{% if product.pk in saved_product_ids %} is-saved{% endif %}" type="submit" aria-label="{% if product.pk in saved_product_ids %}Remove {{ product.name }} from saved items{% else %}Save {{ product.name }}{% endif %}" aria-pressed="{% if product.pk in saved_product_ids %}true{% else %}false{% endif %}"><span aria-hidden="true">{% if product.pk in saved_product_ids %}♥{% else %}♡{% endif %}</span></button></form>
+      </div>
       <div class="card-body">
         <p class="category">{{ product.category }}{% if product.brand %}<span class="category-separator">/</span>{{ product.brand }}{% endif %}</p>
         <h3><a href="{% url 'catalog:product_detail' product.pk %}">{{ product.name }}</a></h3>

@@ -27,6 +27,7 @@
     </form>
     <nav class="header-links" aria-label="Main navigation">
       <a class="admin-link" href="/admin/">Manage</a>
+      <a class="saved-link" href="{% url 'catalog:wishlist' %}"><span aria-hidden="true">♡</span> Saved <span class="cart-count">{{ wishlist_count|default:0 }}</span></a>
       <a class="cart-link" href="{% url 'catalog:cart' %}"><span class="cart-icon" aria-hidden="true"></span> Cart <span class="cart-count">{{ cart_count|default:0 }}</span></a>
     </nav>
   </header>
