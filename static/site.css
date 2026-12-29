@@ -309,6 +309,7 @@ body {
 }
 .hero h1 {
   max-width: 720px;
+  color: #ffffff;
   font-size: clamp(2.2rem, 5vw, 4.1rem);
   line-height: 1.02;
   letter-spacing: -.055em;
