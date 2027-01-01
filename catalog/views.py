@@ -17,18 +17,18 @@ from .models import Order, OrderItem, Product
 
 DEPARTMENTS = [
     ("beauty", "Beauty", "✿", [
-        ("Skin Care", "🧴"), ("Cleansers & Face Wash", "◉"), ("Toners", "💧"), ("Serums", "✦"),
-        ("Moisturizers", "☁"), ("Sunscreen", "☀"), ("Face Masks", "◌"), ("K-Beauty", "✨"),
-        ("Makeup", "💄"), ("Face Makeup", "◉"), ("Eye Makeup", "✧"), ("Lip Makeup", "♥"),
-        ("Nail Care", "✿"), ("Hair Care", "♧"), ("Shampoo & Conditioner", "◒"),
-        ("Hair Treatments", "✦"), ("Body Care", "♢"), ("Bath & Shower", "🫧"),
-        ("Fragrance", "◉"), ("Men's Grooming", "▱"), ("Beauty Tools", "⌁"),
+        ("Skin Care", "✧", "jar"), ("Cleansers & Face Wash", "◒", "tube"), ("Toners", "◉", "bottle"), ("Serums", "✦", "dropper"),
+        ("Moisturizers", "☁", "cream"), ("Sunscreen", "☀", "sun"), ("Face Masks", "◌", "mask"), ("K-Beauty", "✿", "flower"),
+        ("Makeup", "✦", "palette"), ("Face Makeup", "◉", "compact"), ("Eye Makeup", "◉", "eye"), ("Lip Makeup", "♥", "lip"),
+        ("Nail Care", "✿", "nail"), ("Hair Care", "♧", "comb"), ("Shampoo & Conditioner", "◒", "shampoo"),
+        ("Hair Treatments", "✦", "dropper"), ("Body Care", "♢", "lotion"), ("Bath & Shower", "◌", "bubbles"),
+        ("Fragrance", "✧", "perfume"), ("Men's Grooming", "▱", "razor"), ("Beauty Tools", "⌁", "brush"),
     ]),
-    ("fashion", "Fashion", "◈", [("Women", "♧"), ("Men", "♢"), ("Shoes", "◉"), ("Bags", "▱"), ("Accessories", "✧")]),
-    ("electronics", "Electronics", "▣", [("Audio", "♫"), ("Computers", "▰"), ("Cameras", "◉"), ("Accessories", "⌁")]),
-    ("mobiles", "Mobiles", "▯", [("Smartphones", "▯"), ("Tablets", "▭"), ("Cases & Accessories", "◫")]),
-    ("books", "Books", "▤", [("Fiction", "▤"), ("Nonfiction", "▥"), ("Education", "✎"), ("Children's Books", "☆")]),
-    ("home", "Home", "⌂", [("Kitchen", "⌂"), ("Bedding", "▱"), ("Decor", "◌"), ("Storage", "▤"), ("Cleaning", "✧")]),
+    ("fashion", "Fashion", "◈", [("Women", "♧", "fashion"), ("Men", "♢", "fashion"), ("Shoes", "◉", "shoe"), ("Bags", "▱", "bag"), ("Accessories", "✧", "jewelry")]),
+    ("electronics", "Electronics", "▣", [("Audio", "♫", "audio"), ("Computers", "▰", "computer"), ("Cameras", "◉", "camera"), ("Accessories", "⌁", "tech")]),
+    ("mobiles", "Mobiles", "▯", [("Smartphones", "▯", "phone"), ("Tablets", "▭", "tablet"), ("Cases & Accessories", "◫", "phone-case")]),
+    ("books", "Books", "▤", [("Fiction", "▤", "book"), ("Nonfiction", "▥", "book"), ("Education", "✎", "pencil"), ("Children's Books", "☆", "book")]),
+    ("home", "Home", "⌂", [("Kitchen", "⌂", "home"), ("Bedding", "▱", "home"), ("Decor", "◌", "home"), ("Storage", "▤", "home"), ("Cleaning", "✧", "home")]),
 ]
 
 

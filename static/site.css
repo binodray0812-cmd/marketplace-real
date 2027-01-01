@@ -449,7 +449,31 @@ button:hover, .button:hover { color: #ffffff; background: #0045cc; }
 .department-content-head > a { display: inline-flex; align-items: center; gap: 9px; color: #0057ff; font-size: .79rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .category-tile-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px 12px; }
 .category-tile { min-width: 0; display: grid; justify-items: center; gap: 8px; color: #263d58; font-size: .78rem; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; }
-.category-tile-icon { width: min(100%,104px); aspect-ratio: 1; display: grid; place-items: center; border: 0; border-radius: 23px; color: #ffffff; background: #0057ff; font-size: clamp(1.6rem,4vw,2.4rem); transition: transform .18s ease, background .18s ease; }
+.category-tile-icon { position: relative; isolation: isolate; width: min(100%,104px); aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border: 0; border-radius: 23px; color: #ffffff; background: #0057ff; font-size: clamp(1.6rem,4vw,2.4rem); transition: transform .18s ease, background .18s ease; }
+.category-tile-icon::before { position: absolute; z-index: -1; bottom: 17%; left: 34%; width: 32%; height: 58%; border-radius: 9px 9px 12px 12px; background: #ffffff; box-shadow: inset 0 -7px 0 rgba(0,87,255,.12); content: ""; }
+.category-tile-icon::after { position: absolute; z-index: -1; top: 14%; left: 44%; width: 12%; height: 9%; border-radius: 3px 3px 0 0; background: #ffffff; content: ""; }
+.category-tile-icon > span { display: grid; width: 39px; height: 39px; place-items: center; border-radius: 50%; color: #0057ff; background: #ffffff; font-size: 1.3rem; line-height: 1; box-shadow: 0 4px 10px rgba(0,36,140,.18); }
+.category-art-jar::before, .category-art-cream::before, .category-art-compact::before { bottom: 26%; left: 26%; width: 48%; height: 34%; border-radius: 12px 12px 15px 15px; }
+.category-art-jar::after, .category-art-cream::after, .category-art-compact::after { top: 31%; left: 25%; width: 50%; height: 10%; border-radius: 5px; }
+.category-art-tube::before { clip-path: polygon(8% 0,92% 0,78% 88%,22% 88%); }
+.category-art-tube::after { top: auto; bottom: 12%; left: 43%; width: 14%; height: 8%; border-radius: 2px; }
+.category-art-dropper::before { bottom: 18%; left: 37%; width: 26%; height: 48%; border-radius: 7px; }
+.category-art-dropper::after { top: 17%; left: 44%; width: 12%; height: 17%; border-radius: 4px 4px 1px 1px; }
+.category-art-sun::before { top: 25%; bottom: auto; left: 29%; width: 42%; height: 42%; border-radius: 50%; box-shadow: 0 0 0 8px rgba(255,255,255,.18); }
+.category-art-sun::after { top: 18%; left: 48%; width: 4%; height: 64%; border-radius: 5px; transform: rotate(45deg); }
+.category-art-mask::before { top: 20%; bottom: auto; left: 27%; width: 46%; height: 58%; border-radius: 46% 46% 42% 42%; }
+.category-art-flower::before { top: 22%; bottom: auto; left: 28%; width: 44%; height: 44%; border-radius: 50%; box-shadow: 0 0 0 9px rgba(255,255,255,.2), 0 0 0 17px rgba(255,255,255,.12); }
+.category-art-palette::before { bottom: 24%; left: 22%; width: 56%; height: 40%; border-radius: 12px 12px 20px 12px; transform: rotate(-8deg); }
+.category-art-eye::before { bottom: 29%; left: 21%; width: 58%; height: 33%; border-radius: 70% 15%; transform: rotate(-2deg); }
+.category-art-lip::before { bottom: 21%; left: 37%; width: 26%; height: 48%; border-radius: 8px 8px 4px 4px; transform: rotate(8deg); }
+.category-art-comb::before, .category-art-brush::before { bottom: 21%; left: 42%; width: 16%; height: 53%; border-radius: 8px; transform: rotate(28deg); }
+.category-art-comb::after { top: 19%; left: 30%; width: 42%; height: 13%; border-radius: 5px; transform: rotate(28deg); }
+.category-art-bubbles::before { top: 24%; bottom: auto; left: 29%; width: 42%; height: 42%; border: 7px solid #ffffff; border-radius: 50%; background: transparent; box-shadow: -15px 20px 0 -7px #ffffff, 16px 21px 0 -8px #ffffff; }
+.category-art-perfume::before { bottom: 19%; left: 28%; width: 44%; height: 52%; border-radius: 14px 14px 9px 9px; }
+.category-art-perfume::after { top: 17%; left: 42%; width: 16%; height: 13%; border-radius: 5px 5px 0 0; }
+.category-art-razor::before { bottom: 17%; left: 45%; width: 10%; height: 49%; border-radius: 8px; transform: rotate(16deg); }
+.category-art-razor::after { top: 21%; left: 30%; width: 40%; height: 16%; border-radius: 8px; transform: rotate(16deg); }
+.category-art-brush::after { top: 18%; left: 34%; width: 32%; height: 15%; border-radius: 10px 10px 3px 3px; }
 .category-tile:hover .category-tile-icon { transform: translateY(-2px); background: #0045cc; }
 .brand-row { display: grid; grid-template-columns: 1fr; gap: 6px; max-height: 270px; margin-top: 20px; padding: 15px 8px 5px 0; overflow-y: auto; border-top: 1px solid #e6edf7; scrollbar-width: thin; }
 .brand-row strong { position: sticky; top: 0; z-index: 1; padding: 4px 0; color: #0057ff; background: #ffffff; font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; }
