@@ -7,7 +7,7 @@
 <section class="detail">
   {% if product.photo %}<img src="{{ product.photo.url }}" alt="{{ product.name }}">{% else %}<div class="photo-placeholder">Product photo</div>{% endif %}
   <div class="detail-copy">
-    <p class="category">{{ product.category }}{% if product.brand %} · {{ product.brand }}{% endif %}</p>
+    <p class="category">{{ product.category }}{% if product.subcategory %} · {{ product.subcategory }}{% endif %}{% if product.brand %} · {{ product.brand }}{% endif %}</p>
     <h1>{{ product.name }}</h1>
     {% if product.sale_price and product.current_price == product.sale_price %}<p class="price"><del>€{{ product.price }}</del> €{{ product.current_price }}</p>{% else %}<p class="price">€{{ product.price }}</p>{% endif %}
     <p>{{ product.description|linebreaks }}</p>

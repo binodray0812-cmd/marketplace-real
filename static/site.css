@@ -430,12 +430,31 @@ button:hover, .button:hover { color: #ffffff; background: #0f4e91; }
 .saved-actions .remove-saved { padding: 9px 13px; border-color: var(--line); color: var(--ink); background: var(--white); }
 .saved-actions .remove-saved:hover { border-color: var(--copper); background: #e9f2fc; }
 .wishlist-page h1 { margin: 0; font-size: clamp(1.7rem,3vw,2.4rem); }
+.department-nav { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; justify-content: center; gap: clamp(18px,4vw,58px); min-height: 48px; padding: 8px 5vw; border-bottom: 1px solid #dce5ef; background: #fff; box-shadow: 0 4px 14px rgba(9,40,79,.05); }
+.department-nav a { color: #23456d; text-decoration: none; font-size: .79rem; font-weight: 650; white-space: nowrap; }
+.department-nav a:hover, .department-nav .department-nav-featured { color: #0c2b54; }
+.department-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.department-card { min-width: 0; padding: 19px; border: 1px solid #dce5ef; border-radius: 16px; background: #fff; box-shadow: 0 7px 22px rgba(43,29,71,.045); }
+.department-card-featured { grid-column: span 2; border-color: #9db8d5; background: linear-gradient(135deg,#fff,#f1f7ff); }
+.department-title { display: flex; justify-content: space-between; color: #102f55; font: 600 1.24rem Georgia,"Times New Roman",serif; text-decoration: none; }
+.department-title span { color: #2877d4; }
+.subcategory-links, .brand-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.subcategory-links a, .brand-links a { padding: 7px 10px; border: 1px solid #dce5ef; border-radius: 999px; color: #38536f; background: #fff; font-size: .72rem; text-decoration: none; }
+.subcategory-links a:hover, .brand-links a:hover { border-color: #82b4e8; color: #123d72; }
+.department-brands-label { margin: 18px 0 -7px; color: #52677e; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 @media (max-width: 900px) {
+  .department-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .department-card-featured { grid-column: span 2; }
   .topbar { grid-template-columns: 1fr auto; gap: 12px 20px; }
   .search { grid-column: 1 / -1; grid-row: 2; }
   .header-links { gap: 10px; }
 }
 @media (max-width: 600px) {
+  .department-nav { justify-content: flex-start; gap: 22px; overflow-x: auto; }
+  .department-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .department-card { padding: 13px; }
+  .department-card-featured { grid-column: span 2; }
+  .department-title { font-size: 1.02rem; }
   .topbar { grid-template-columns: 1fr auto; }
   .header-links { gap: 8px; font-size: .76rem; }
   .admin-link { display: none !important; }

@@ -8,7 +8,7 @@ class ProductAdmin(admin.ModelAdmin):
     search_fields = ("name", "brand", "description")
     list_editable = ("price", "sale_price", "stock_quantity", "is_active", "is_featured")
     fieldsets = (
-        ("Product details", {"fields": ("name", "brand", "category", "description", "photo")} ),
+        ("Product details", {"fields": ("name", "brand", "category", "subcategory", "description", "photo")} ),
         ("Price and promotion", {"fields": ("price", "sale_price", "sale_starts_at", "sale_ends_at")} ),
         ("Availability", {"fields": ("stock_quantity", "is_active", "is_featured")} ),
     )

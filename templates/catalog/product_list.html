@@ -22,6 +22,23 @@
   <div><span class="trust-icon" aria-hidden="true">↗</span><span><strong>Clear prices</strong><small>See product prices before checkout</small></span></div>
   {% if store_settings.contact_email %}<div><span class="trust-icon" aria-hidden="true">♡</span><span><strong>Here to help</strong><small><a href="mailto:{{ store_settings.contact_email }}">Contact our store</a></small></span></div>{% endif %}
 </section>
+<section class="section category-section" aria-labelledby="departments-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">SHOP YOUR WAY</p><h2 id="departments-title">Shop by category</h2></div>
+    <p class="section-note">Start with a department, then choose what you need.</p>
+  </div>
+  <div class="department-grid">
+    {% for slug, name, subcategories in departments %}
+    <article class="department-card{% if forloop.first %} department-card-featured{% endif %}">
+      <a class="department-title" href="/?category={{ slug }}">{{ name }} <span aria-hidden="true">↗</span></a>
+      <div class="subcategory-links">
+        {% for subcategory_name in subcategories %}<a href="/?category={{ slug }}&subcategory={{ subcategory_name|urlencode }}">{{ subcategory_name }}</a>{% endfor %}
+      </div>
+      {% if forloop.first %}<p class="department-brands-label">Beauty brands</p><div class="brand-links">{% for beauty_brand in beauty_brands %}<a href="/?category=beauty&brand={{ beauty_brand|urlencode }}">{{ beauty_brand }}</a>{% endfor %}</div>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
 {% if not query and not category %}
 <section class="section preview-section" aria-labelledby="preview-title">
   <div class="section-heading">
@@ -73,36 +90,22 @@
   <p class="preview-note">These are sample illustrations, not real product photos. Products will come soon with confirmed names, prices, photos, and stock details.</p>
 </section>
 {% endif %}
-<section class="section category-section">
-  <div class="section-heading">
-    <div><p class="eyebrow">DEPARTMENTS</p><h2>Shop by category</h2></div>
-    <p class="section-note">Top deals across every department.</p>
-  </div>
-  <nav class="categories" aria-label="Product categories">
-    <a class="category-pill category-all{% if not category %} is-selected{% endif %}" href="/"><span class="pill-number">01</span> All products <span class="pill-arrow">↗</span></a>
-    {% if categories %}
-      {% for key, label in categories %}
-        <a class="category-pill{% if category == key %} is-selected{% endif %}" href="/?category={{ key|urlencode }}"><span class="pill-number">0{{ forloop.counter|add:1 }}</span> {{ label }} <span class="pill-arrow">↗</span></a>
-      {% endfor %}
-    {% else %}
-      {% for key, label in categories %}<a class="category-pill" href="/?category={{ key|urlencode }}"><span class="pill-number">0{{ forloop.counter|add:1 }}</span> {{ label }} <span class="pill-arrow">↗</span></a>{% endfor %}
-    {% endif %}
-  </nav>
-</section>
 <section class="section collection-section" id="collection">
   <div class="section-heading collection-heading">
-    <div><p class="eyebrow">FEATURED DEALS</p><h2>{% if query %}Search results{% elif category %}{{ category }} finds{% else %}Latest finds{% endif %}</h2></div>
+    <div><p class="eyebrow">FEATURED DEALS</p><h2>{% if query %}Search results{% elif subcategory %}{{ subcategory }}{% elif category %}{{ category }}{% else %}Latest finds{% endif %}</h2></div>
     <span class="collection-count">{{ products|length }} item{{ products|length|pluralize }}</span>
   </div>
   <form class="shop-toolbar" action="/" method="get" aria-label="Filter and sort products">
     {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+    {% if brand %}<input type="hidden" name="brand" value="{{ brand }}">{% endif %}
     <label class="filter-field">Category<select name="category"><option value="">All departments</option>{% for key, label in categories %}<option value="{{ key }}"{% if category == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    {% if category %}<label class="filter-field">Subcategory <input type="text" name="subcategory" value="{{ subcategory }}" placeholder="Any"></label>{% endif %}
     <label class="filter-field">Min € <input type="number" name="min_price" value="{{ min_price }}" min="0" step="0.01" inputmode="decimal"></label>
     <label class="filter-field">Max € <input type="number" name="max_price" value="{{ max_price }}" min="0" step="0.01" inputmode="decimal"></label>
     <label class="stock-filter"><input type="checkbox" name="in_stock" value="1"{% if in_stock %} checked{% endif %}> In stock</label>
     <label class="filter-field sort-field">Sort by<select name="sort"><option value="featured"{% if sort == 'featured' %} selected{% endif %}>Featured</option><option value="newest"{% if sort == 'newest' %} selected{% endif %}>Newest</option><option value="price_low"{% if sort == 'price_low' %} selected{% endif %}>Price: low to high</option><option value="price_high"{% if sort == 'price_high' %} selected{% endif %}>Price: high to low</option><option value="name"{% if sort == 'name' %} selected{% endif %}>Name</option></select></label>
     <button class="filter-submit" type="submit">Apply</button>
-    {% if query or category or min_price or max_price or in_stock %}<a class="clear-filters" href="/">Clear</a>{% endif %}
+    {% if query or category or subcategory or brand or min_price or max_price or in_stock %}<a class="clear-filters" href="/">Clear</a>{% endif %}
   </form>
   <div class="grid">
     {% for product in products %}
@@ -116,7 +119,7 @@
         <form method="post" action="{% url 'catalog:wishlist_toggle' product.pk %}" class="wishlist-form">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="wishlist-toggle{% if product.pk in saved_product_ids %} is-saved{% endif %}" type="submit" aria-label="{% if product.pk in saved_product_ids %}Remove {{ product.name }} from saved items{% else %}Save {{ product.name }}{% endif %}" aria-pressed="{% if product.pk in saved_product_ids %}true{% else %}false{% endif %}"><span aria-hidden="true">{% if product.pk in saved_product_ids %}♥{% else %}♡{% endif %}</span></button></form>
       </div>
       <div class="card-body">
-        <p class="category">{{ product.category }}{% if product.brand %}<span class="category-separator">/</span>{{ product.brand }}{% endif %}</p>
+        <p class="category">{{ product.category }}{% if product.subcategory %}<span class="category-separator">/</span>{{ product.subcategory }}{% endif %}{% if product.brand %}<span class="category-separator">/</span>{{ product.brand }}{% endif %}</p>
         <h3><a href="{% url 'catalog:product_detail' product.pk %}">{{ product.name }}</a></h3>
         <p class="card-description">{{ product.description|truncatewords:18 }}</p>
         {% if product.sale_price and product.current_price == product.sale_price %}<p class="price"><del>€{{ product.price }}</del> <strong>€{{ product.current_price }}</strong></p>{% else %}<p class="price">€{{ product.price }}</p>{% endif %}

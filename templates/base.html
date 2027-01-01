@@ -38,6 +38,14 @@
     </nav>
   </header>
   {% if store_settings.announcement %}<aside class="announcement">{{ store_settings.announcement }}</aside>{% endif %}
+  <nav class="department-nav" aria-label="Shop departments">
+    <a class="department-nav-featured" href="/?category=beauty">Beauty</a>
+    <a href="/?category=fashion">Fashion</a>
+    <a href="/?category=electronics">Electronics</a>
+    <a href="/?category=mobiles">Mobiles</a>
+    <a href="/?category=books">Books</a>
+    <a href="/?category=home">Home</a>
+  </nav>
   <main>{% block content %}{% endblock %}</main>
   <footer class="site-footer">
     <div class="footer-brand">

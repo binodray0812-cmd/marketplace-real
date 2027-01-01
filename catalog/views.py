@@ -15,6 +15,16 @@ import stripe
 from .models import Order, OrderItem, Product
 
 
+DEPARTMENTS = [
+    ("beauty", "Beauty", ["Skin Care", "Hair Care", "Makeup", "K-Beauty", "Bath & Body", "Fragrance"]),
+    ("fashion", "Fashion", ["Women", "Men", "Shoes", "Bags", "Accessories"]),
+    ("electronics", "Electronics", ["Audio", "Computers", "Cameras", "Accessories"]),
+    ("mobiles", "Mobiles", ["Smartphones", "Tablets", "Cases & Accessories"]),
+    ("books", "Books", ["Fiction", "Nonfiction", "Education", "Children's Books"]),
+    ("home", "Home", ["Kitchen", "Bedding", "Decor", "Storage", "Cleaning"]),
+]
+
+
 class StoreSitemap(Sitemap):
     changefreq = "weekly"
     priority = 0.8
@@ -108,14 +118,25 @@ def product_list(request):
     )
     query = request.GET.get("q", "").strip()
     category = request.GET.get("category", "").strip()
+    subcategory = request.GET.get("subcategory", "").strip()
+    brand = request.GET.get("brand", "").strip()
     sort = request.GET.get("sort", "featured")
     min_price = request.GET.get("min_price", "").strip()
     max_price = request.GET.get("max_price", "").strip()
     in_stock = request.GET.get("in_stock") == "1"
     if query:
-        products = products.filter(Q(name__icontains=query) | Q(brand__icontains=query) | Q(category__icontains=query) | Q(description__icontains=query))
+        products = products.filter(Q(name__icontains=query) | Q(brand__icontains=query) | Q(category__icontains=query) | Q(subcategory__icontains=query) | Q(description__icontains=query))
     if category:
-        products = products.filter(category=category)
+        category_filter = Q(category__iexact=category)
+        if category == "beauty":
+            category_filter |= Q(category__iexact="korean beauty")
+        elif category == "fashion":
+            category_filter |= Q(category__iexact="clothing") | Q(category__iexact="shoes")
+        products = products.filter(category_filter)
+    if subcategory:
+        products = products.filter(subcategory__iexact=subcategory)
+    if brand:
+        products = products.filter(brand__iexact=brand)
     if in_stock:
         products = products.filter(stock_quantity__gt=0)
     def parse_price(raw_value):
@@ -147,26 +168,20 @@ def product_list(request):
     if sort not in sort_options:
         sort = "featured"
     products = products.order_by(*sort_options[sort])
-    categories = [(value, value) for value in Product.objects.filter(is_active=True).order_by().values_list("category", flat=True).distinct()]
-    if not categories:
-        categories = [
-            ("beauty", "Beauty & skincare"),
-            ("korean beauty", "Korean beauty"),
-            ("clothing", "Clothing"),
-            ("shoes", "Shoes"),
-            ("home", "Home & living"),
-            ("electronics", "Electronics"),
-            ("accessories", "Accessories"),
-        ]
+    categories = [(slug, label) for slug, label, _ in DEPARTMENTS]
     return render(request, "catalog/product_list.html", {
         "products": products,
         "query": query,
         "category": category,
+        "subcategory": subcategory,
+        "brand": brand,
         "sort": sort,
         "min_price": min_price,
         "max_price": max_price,
         "in_stock": in_stock,
         "categories": categories,
+        "departments": DEPARTMENTS,
+        "beauty_brands": ["CeraVe", "Cetaphil", "Garnier", "Wild Stone", "L'Oréal", "NIVEA", "Dove", "The Ordinary", "COSRX", "Beauty of Joseon", "Maybelline", "Lakmé"],
         "saved_product_ids": {
             int(value) for value in request.session.get("wishlist", [])
             if str(value).isdigit()
