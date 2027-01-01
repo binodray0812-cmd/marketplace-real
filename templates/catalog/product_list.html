@@ -35,9 +35,7 @@
         {% if active_department == slug %}
         <section class="department-promo" aria-label="{{ name }} collection preview">
           <div class="department-promo-copy"><p>{{ name|upper }} · RIKRAMART PREVIEW</p><h3>{{ name }} essentials are coming soon</h3><span>Discover curated picks across {{ name|lower }} and more.</span><a href="/?category={{ slug }}#collection">Explore {{ name }} <b aria-hidden="true">↗</b></a></div>
-          <div class="department-promo-art" aria-hidden="true">
-            {% for subcategory_name, subcategory_icon, art_class in subcategories %}{% if forloop.counter <= 3 %}<span class="promo-product category-art-{{ art_class }}"><i>{{ subcategory_icon }}</i></span>{% endif %}{% endfor %}
-          </div>
+          <div class="department-promo-photo"><img src="{{ department_photo_cards.0.1 }}" alt="Editorial photo showing {{ department_photo_cards.0.0|lower }} products" loading="lazy"></div>
         </section>
         <div class="department-content-head"><div><p class="eyebrow">DISCOVER THE AVAILABLE CATEGORIES</p><h3>{{ name }}</h3></div><a href="/?category={{ slug }}#collection">View all {{ name }} <span aria-hidden="true">↗</span></a></div>
         <nav class="subcategory-rail" aria-label="Popular {{ name }} categories">
@@ -48,13 +46,13 @@
           <a class="category-tile" href="/?category={{ slug }}&subcategory={{ subcategory_name|urlencode }}#collection"><span class="category-tile-icon category-art-{{ art_class }}" aria-hidden="true"><span>{{ subcategory_icon }}</span></span><span>{{ subcategory_name }}</span></a>
           {% endfor %}
         </div>
-        <section class="trending-brands" aria-label="{{ name }} brands coming soon">
-          <div class="trending-brands-heading"><h3>Trending brands</h3><span>Brand previews · products arriving soon</span></div>
+        <section class="trending-brands" aria-label="Popular {{ name }} categories">
+          <div class="trending-brands-heading"><h3>Explore {{ name }} picks</h3><span>Photo inspiration · catalog coming soon</span></div>
           <div class="brand-showcase-grid">
-            {% for featured_brand in brand_spotlights %}
-            <a class="brand-showcase-card" href="/?category={{ slug }}&brand={{ featured_brand|urlencode }}#collection">
-              <span class="brand-showcase-art brand-showcase-art-{{ forloop.counter }}" aria-hidden="true"><i></i><b>{{ featured_brand }}</b></span>
-              <strong>{{ featured_brand }}</strong><small>Explore brand preview</small>
+            {% for photo_label, photo_url in department_photo_cards %}
+            <a class="brand-showcase-card" href="/?category={{ slug }}&subcategory={{ photo_label|urlencode }}#collection">
+              <span class="brand-showcase-art"><img src="{{ photo_url }}" alt="{{ photo_label }} category inspiration" loading="lazy"></span>
+              <strong>{{ photo_label }}</strong><small>Explore category</small>
             </a>
             {% endfor %}
           </div>

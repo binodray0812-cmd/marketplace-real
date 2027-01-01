@@ -46,6 +46,47 @@ DEPARTMENT_BRANDS = {
     "home": ["IKEA", "Philips", "Tefal", "KitchenAid", "Bosch", "H&M Home", "Joseph Joseph", "Le Creuset"],
 }
 
+# Free-to-use editorial photos from Unsplash. These illustrate departments only;
+# they are not pictures of items for sale or promises of a particular brand.
+DEPARTMENT_PHOTO_CARDS = {
+    "beauty": [
+        ("Skin Care", "https://images.unsplash.com/photo-1729952620303-4dc47fb5d93a?auto=format&fit=crop&w=900&q=82"),
+        ("Face Wash", "https://images.unsplash.com/photo-1771519902689-0a5c7be8efe6?auto=format&fit=crop&w=900&q=82"),
+        ("Hair Care", "https://images.unsplash.com/photo-1739980213756-753aea153bb8?auto=format&fit=crop&w=900&q=82"),
+        ("Bath & Shower", "https://images.unsplash.com/photo-1642505172984-93bf9b4d6c96?auto=format&fit=crop&w=900&q=82"),
+    ],
+    "fashion": [
+        ("Women's Fashion", "https://images.unsplash.com/photo-1762395271659-9465152c7e72?auto=format&fit=crop&w=900&q=82"),
+        ("Men's Fashion", "https://images.unsplash.com/photo-1718985342149-7178154e0aee?auto=format&fit=crop&w=900&q=82"),
+        ("Footwear", "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=82"),
+        ("Accessories", "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=82"),
+    ],
+    "electronics": [
+        ("Computers", "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=82"),
+        ("Audio", "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=82"),
+        ("Cameras", "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=82"),
+        ("Accessories", "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=900&q=82"),
+    ],
+    "mobiles": [
+        ("Smartphones", "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=82"),
+        ("Tablets", "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=82"),
+        ("Cases & Accessories", "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=900&q=82"),
+        ("Mobile essentials", "https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=900&q=82"),
+    ],
+    "books": [
+        ("Fiction", "https://images.unsplash.com/photo-1692742593503-bd08f5f54d90?auto=format&fit=crop&w=900&q=82"),
+        ("Education", "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=82"),
+        ("Children's Books", "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=82"),
+        ("Nonfiction", "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=82"),
+    ],
+    "home": [
+        ("Living Room", "https://images.unsplash.com/photo-1778766017582-44ba4512f532?auto=format&fit=crop&w=900&q=82"),
+        ("Kitchen", "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82"),
+        ("Bedding", "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=82"),
+        ("Decor", "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=82"),
+    ],
+}
+
 
 class StoreSitemap(Sitemap):
     changefreq = "weekly"
@@ -207,7 +248,7 @@ def product_list(request):
         "departments": DEPARTMENTS,
         "active_department": active_department,
         "active_brands": active_brands,
-        "brand_spotlights": active_brands[:4],
+        "department_photo_cards": DEPARTMENT_PHOTO_CARDS[active_department],
         "saved_product_ids": {
             int(value) for value in request.session.get("wishlist", [])
             if str(value).isdigit()
