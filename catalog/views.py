@@ -16,7 +16,14 @@ from .models import Order, OrderItem, Product
 
 
 DEPARTMENTS = [
-    ("beauty", "Beauty", "✿", [("Skin Care", "🧴"), ("Hair Care", "✦"), ("Makeup", "💄"), ("K-Beauty", "✨"), ("Bath & Body", "🫧"), ("Fragrance", "◉")]),
+    ("beauty", "Beauty", "✿", [
+        ("Skin Care", "🧴"), ("Cleansers & Face Wash", "◉"), ("Toners", "💧"), ("Serums", "✦"),
+        ("Moisturizers", "☁"), ("Sunscreen", "☀"), ("Face Masks", "◌"), ("K-Beauty", "✨"),
+        ("Makeup", "💄"), ("Face Makeup", "◉"), ("Eye Makeup", "✧"), ("Lip Makeup", "♥"),
+        ("Nail Care", "✿"), ("Hair Care", "♧"), ("Shampoo & Conditioner", "◒"),
+        ("Hair Treatments", "✦"), ("Body Care", "♢"), ("Bath & Shower", "🫧"),
+        ("Fragrance", "◉"), ("Men's Grooming", "▱"), ("Beauty Tools", "⌁"),
+    ]),
     ("fashion", "Fashion", "◈", [("Women", "♧"), ("Men", "♢"), ("Shoes", "◉"), ("Bags", "▱"), ("Accessories", "✧")]),
     ("electronics", "Electronics", "▣", [("Audio", "♫"), ("Computers", "▰"), ("Cameras", "◉"), ("Accessories", "⌁")]),
     ("mobiles", "Mobiles", "▯", [("Smartphones", "▯"), ("Tablets", "▭"), ("Cases & Accessories", "◫")]),
@@ -182,7 +189,12 @@ def product_list(request):
         "categories": categories,
         "departments": DEPARTMENTS,
         "active_department": category if category in {slug for slug, _, _, _ in DEPARTMENTS} else "beauty",
-        "beauty_brands": ["CeraVe", "Cetaphil", "Garnier", "Wild Stone", "L'Oréal", "NIVEA", "Dove", "The Ordinary", "COSRX", "Beauty of Joseon", "Maybelline", "Lakmé"],
+        "beauty_brands": [
+            "CeraVe", "Cetaphil", "Garnier", "L'Oréal Paris", "La Roche-Posay", "Neutrogena", "Bioderma", "Vichy", "Eucerin", "Aveeno", "Simple", "NIVEA", "Olay", "Dove", "Vaseline", "Palmer's",
+            "The Ordinary", "The Inkey List", "Minimalist", "COSRX", "Beauty of Joseon", "Anua", "Some By Mi", "Round Lab", "Laneige", "Innisfree", "Etude", "SKIN1004", "The Face Shop", "TIRTIR",
+            "Maybelline", "NYX", "MAC", "Huda Beauty", "e.l.f.", "Charlotte Tilbury", "Revlon", "Colorbar", "Swiss Beauty", "Lakmé", "L.A. Girl", "Kiko Milano",
+            "TRESemmé", "Pantene", "OGX", "Head & Shoulders", "Mamaearth", "Wild Stone", "Axe", "Dove Men+Care", "Old Spice", "Calvin Klein", "Davidoff", "Ajmal",
+        ],
         "saved_product_ids": {
             int(value) for value in request.session.get("wishlist", [])
             if str(value).isdigit()
