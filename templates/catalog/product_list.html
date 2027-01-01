@@ -39,7 +39,14 @@
           <a class="category-tile" href="/?category={{ slug }}&subcategory={{ subcategory_name|urlencode }}#collection"><span class="category-tile-icon" aria-hidden="true">{{ subcategory_icon }}</span><span>{{ subcategory_name }}</span></a>
           {% endfor %}
         </div>
-        {% if slug == "beauty" %}<div class="brand-row"><strong>Beauty brands · arriving soon</strong>{% for beauty_brand in beauty_brands %}<a href="/?category=beauty&brand={{ beauty_brand|urlencode }}#collection">{{ beauty_brand }}</a>{% endfor %}</div>{% endif %}
+        {% if slug == "beauty" %}
+        <div class="brand-row" data-brand-list>
+          <strong>Beauty brands · arriving soon</strong>
+          <label class="brand-search"><span class="visually-hidden">Search beauty brands</span><input type="search" placeholder="Search brands" autocomplete="off" data-brand-search></label>
+          {% for beauty_brand in beauty_brands %}<a href="/?category=beauty&brand={{ beauty_brand|urlencode }}#collection" data-brand-name>{{ beauty_brand }}</a>{% endfor %}
+          <p class="brand-empty" data-brand-empty hidden>No matching brands.</p>
+        </div>
+        {% endif %}
         {% endif %}
       {% endfor %}
     </div>

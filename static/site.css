@@ -453,7 +453,11 @@ button:hover, .button:hover { color: #ffffff; background: #0045cc; }
 .category-tile:hover .category-tile-icon { transform: translateY(-2px); background: #0045cc; }
 .brand-row { display: grid; grid-template-columns: 1fr; gap: 6px; max-height: 270px; margin-top: 20px; padding: 15px 8px 5px 0; overflow-y: auto; border-top: 1px solid #e6edf7; scrollbar-width: thin; }
 .brand-row strong { position: sticky; top: 0; z-index: 1; padding: 4px 0; color: #0057ff; background: #ffffff; font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; }
+.brand-search { position: sticky; top: 24px; z-index: 1; display: block; padding: 3px 0 7px; background: #fff; }
+.brand-search input { width: 100%; min-height: 40px; padding: 9px 12px; border: 1px solid #0057ff; border-radius: 9px; color: #10233f; background: #fff; font-size: .75rem; }
 .brand-row a { display: block; padding: 8px 11px; border: 1px solid #dce5ef; border-radius: 9px; color: #38536f; background: #fff; font-size: .72rem; text-decoration: none; }
+.brand-empty { margin: 4px 0; color: #52677e; font-size: .75rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .brand-row a:hover { border-color: #0057ff; color: #0057ff; }
 .mobile-bottom-nav { display: none; }
 @media (max-width: 900px) {
