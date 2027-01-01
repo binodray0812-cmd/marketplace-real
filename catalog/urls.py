@@ -4,6 +4,7 @@ from . import views
 
 app_name = "catalog"
 urlpatterns = [
+    path("service-worker.js", views.pwa_service_worker, name="pwa_service_worker"),
     path("robots.txt", views.robots_txt, name="robots"),
     path("sitemap.xml", sitemap, {"sitemaps": {"store": views.StoreSitemap}}, name="sitemap"),
     path("", views.product_list, name="product_list"),

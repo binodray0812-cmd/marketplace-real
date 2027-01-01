@@ -3,7 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#21183d">
+  <meta name="theme-color" content="#0c2b54">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rikramart">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/rikramart-192.png">
+  <link rel="apple-touch-icon" href="/static/icons/rikramart-192.png">
   <title>{% block title %}{{ store_settings.site_name|default:'Rikramart' }}{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}Shop Rikramart for curated beauty, Korean skincare, fashion, shoes, home, and electronics. Browse deals and new arrivals.{% endblock %}">
   <meta name="robots" content="{% block robots %}index,follow{% endblock %}">
@@ -41,5 +47,12 @@
     <p>Curated finds for everyday life{% if store_settings.contact_email %}<span class="footer-divider">·</span><a href="mailto:{{ store_settings.contact_email }}">{{ store_settings.contact_email }}</a>{% endif %}</p>
     <small>© {% now "Y" %} {{ store_settings.site_name|default:'Rikramart' }}</small>
   </footer>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js', { scope: '/' }).catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

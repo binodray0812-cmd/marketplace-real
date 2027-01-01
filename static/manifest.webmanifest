@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Rikramart Online Marketplace",
+  "short_name": "Rikramart",
+  "description": "Shop curated finds at Rikramart.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f8fd",
+  "theme_color": "#0c2b54",
+  "icons": [
+    {
+      "src": "/static/icons/rikramart-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icons/rikramart-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

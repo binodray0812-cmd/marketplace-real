@@ -46,6 +46,14 @@ def robots_txt(request):
     return HttpResponse(content, content_type="text/plain; charset=utf-8")
 
 
+def pwa_service_worker(request):
+    worker_path = settings.BASE_DIR / "static" / "service-worker.js"
+    response = HttpResponse(worker_path.read_text(encoding="utf-8"), content_type="application/javascript; charset=utf-8")
+    response["Service-Worker-Allowed"] = "/"
+    response["Cache-Control"] = "no-cache"
+    return response
+
+
 class CheckoutForm(forms.Form):
     customer_name = forms.CharField(max_length=160, label="Full name")
     email = forms.EmailField(label="Email address")
