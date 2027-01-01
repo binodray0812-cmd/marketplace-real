@@ -31,6 +31,21 @@ DEPARTMENTS = [
     ("home", "Home", "⌂", [("Kitchen", "⌂", "home"), ("Bedding", "▱", "home"), ("Decor", "◌", "home"), ("Storage", "▤", "home"), ("Cleaning", "✧", "home")]),
 ]
 
+BEAUTY_BRANDS = [
+    "CeraVe", "Cetaphil", "Garnier", "L'Oréal Paris", "La Roche-Posay", "Neutrogena", "Bioderma", "Vichy", "Eucerin", "Aveeno", "Simple", "NIVEA", "Olay", "Dove", "Vaseline", "Palmer's",
+    "The Ordinary", "The Inkey List", "Minimalist", "COSRX", "Beauty of Joseon", "Anua", "Some By Mi", "Round Lab", "Laneige", "Innisfree", "Etude", "SKIN1004", "The Face Shop", "TIRTIR",
+    "Maybelline", "NYX", "MAC", "Huda Beauty", "e.l.f.", "Charlotte Tilbury", "Revlon", "Colorbar", "Swiss Beauty", "Lakmé", "L.A. Girl", "Kiko Milano",
+    "TRESemmé", "Pantene", "OGX", "Head & Shoulders", "Mamaearth", "Wild Stone", "Axe", "Dove Men+Care", "Old Spice", "Calvin Klein", "Davidoff", "Ajmal",
+]
+DEPARTMENT_BRANDS = {
+    "beauty": BEAUTY_BRANDS,
+    "fashion": ["Zara", "H&M", "Nike", "Adidas", "Levi's", "Puma", "Mango", "UNIQLO", "GUESS", "Calvin Klein"],
+    "electronics": ["Samsung", "Sony", "ASUS", "HP", "Lenovo", "Dell", "LG", "Canon", "JBL", "AMD", "Intel"],
+    "mobiles": ["Apple", "Samsung", "Xiaomi", "OnePlus", "Google Pixel", "Motorola", "OPPO", "vivo"],
+    "books": ["Penguin", "HarperCollins", "Scholastic", "DK", "Oxford", "Cambridge", "Bloomsbury", "Usborne"],
+    "home": ["IKEA", "Philips", "Tefal", "KitchenAid", "Bosch", "H&M Home", "Joseph Joseph", "Le Creuset"],
+}
+
 
 class StoreSitemap(Sitemap):
     changefreq = "weekly"
@@ -176,6 +191,8 @@ def product_list(request):
         sort = "featured"
     products = products.order_by(*sort_options[sort])
     categories = [(slug, label) for slug, label, _, _ in DEPARTMENTS]
+    active_department = category if category in {slug for slug, _, _, _ in DEPARTMENTS} else "beauty"
+    active_brands = DEPARTMENT_BRANDS[active_department]
     return render(request, "catalog/product_list.html", {
         "products": products,
         "query": query,
@@ -188,13 +205,9 @@ def product_list(request):
         "in_stock": in_stock,
         "categories": categories,
         "departments": DEPARTMENTS,
-        "active_department": category if category in {slug for slug, _, _, _ in DEPARTMENTS} else "beauty",
-        "beauty_brands": [
-            "CeraVe", "Cetaphil", "Garnier", "L'Oréal Paris", "La Roche-Posay", "Neutrogena", "Bioderma", "Vichy", "Eucerin", "Aveeno", "Simple", "NIVEA", "Olay", "Dove", "Vaseline", "Palmer's",
-            "The Ordinary", "The Inkey List", "Minimalist", "COSRX", "Beauty of Joseon", "Anua", "Some By Mi", "Round Lab", "Laneige", "Innisfree", "Etude", "SKIN1004", "The Face Shop", "TIRTIR",
-            "Maybelline", "NYX", "MAC", "Huda Beauty", "e.l.f.", "Charlotte Tilbury", "Revlon", "Colorbar", "Swiss Beauty", "Lakmé", "L.A. Girl", "Kiko Milano",
-            "TRESemmé", "Pantene", "OGX", "Head & Shoulders", "Mamaearth", "Wild Stone", "Axe", "Dove Men+Care", "Old Spice", "Calvin Klein", "Davidoff", "Ajmal",
-        ],
+        "active_department": active_department,
+        "active_brands": active_brands,
+        "brand_spotlights": active_brands[:4],
         "saved_product_ids": {
             int(value) for value in request.session.get("wishlist", [])
             if str(value).isdigit()

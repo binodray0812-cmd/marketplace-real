@@ -33,20 +33,38 @@
     <div class="department-content" id="departments">
       {% for slug, name, icon, subcategories in departments %}
         {% if active_department == slug %}
-        <div class="department-content-head"><p class="eyebrow">DISCOVER THE AVAILABLE CATEGORIES</p><h3>{{ name }}</h3><a href="/?category={{ slug }}#collection">View all {{ name }} <span aria-hidden="true">↗</span></a></div>
+        <section class="department-promo" aria-label="{{ name }} collection preview">
+          <div class="department-promo-copy"><p>{{ name|upper }} · RIKRAMART PREVIEW</p><h3>{{ name }} essentials are coming soon</h3><span>Discover curated picks across {{ name|lower }} and more.</span><a href="/?category={{ slug }}#collection">Explore {{ name }} <b aria-hidden="true">↗</b></a></div>
+          <div class="department-promo-art" aria-hidden="true">
+            {% for subcategory_name, subcategory_icon, art_class in subcategories %}{% if forloop.counter <= 3 %}<span class="promo-product category-art-{{ art_class }}"><i>{{ subcategory_icon }}</i></span>{% endif %}{% endfor %}
+          </div>
+        </section>
+        <div class="department-content-head"><div><p class="eyebrow">DISCOVER THE AVAILABLE CATEGORIES</p><h3>{{ name }}</h3></div><a href="/?category={{ slug }}#collection">View all {{ name }} <span aria-hidden="true">↗</span></a></div>
+        <nav class="subcategory-rail" aria-label="Popular {{ name }} categories">
+          {% for subcategory_name, subcategory_icon, art_class in subcategories %}{% if forloop.counter <= 5 %}<a href="/?category={{ slug }}&subcategory={{ subcategory_name|urlencode }}#collection"><span class="rail-icon category-art-{{ art_class }}" aria-hidden="true">{{ subcategory_icon }}</span><span>{{ subcategory_name }}</span></a>{% endif %}{% endfor %}
+        </nav>
         <div class="category-tile-grid">
           {% for subcategory_name, subcategory_icon, art_class in subcategories %}
           <a class="category-tile" href="/?category={{ slug }}&subcategory={{ subcategory_name|urlencode }}#collection"><span class="category-tile-icon category-art-{{ art_class }}" aria-hidden="true"><span>{{ subcategory_icon }}</span></span><span>{{ subcategory_name }}</span></a>
           {% endfor %}
         </div>
-        {% if slug == "beauty" %}
+        <section class="trending-brands" aria-label="{{ name }} brands coming soon">
+          <div class="trending-brands-heading"><h3>Trending brands</h3><span>Brand previews · products arriving soon</span></div>
+          <div class="brand-showcase-grid">
+            {% for featured_brand in brand_spotlights %}
+            <a class="brand-showcase-card" href="/?category={{ slug }}&brand={{ featured_brand|urlencode }}#collection">
+              <span class="brand-showcase-art brand-showcase-art-{{ forloop.counter }}" aria-hidden="true"><i></i><b>{{ featured_brand }}</b></span>
+              <strong>{{ featured_brand }}</strong><small>Explore brand preview</small>
+            </a>
+            {% endfor %}
+          </div>
+        </section>
         <div class="brand-row" data-brand-list>
-          <strong>Beauty brands · arriving soon</strong>
-          <label class="brand-search"><span class="visually-hidden">Search beauty brands</span><input type="search" placeholder="Search brands" autocomplete="off" data-brand-search></label>
-          {% for beauty_brand in beauty_brands %}<a href="/?category=beauty&brand={{ beauty_brand|urlencode }}#collection" data-brand-name>{{ beauty_brand }}</a>{% endfor %}
+          <strong>{{ name }} brands · arriving soon</strong>
+          <label class="brand-search"><span class="visually-hidden">Search {{ name }} brands</span><input type="search" placeholder="Search {{ name|lower }} brands" autocomplete="off" data-brand-search></label>
+          {% for department_brand in active_brands %}<a href="/?category={{ slug }}&brand={{ department_brand|urlencode }}#collection" data-brand-name>{{ department_brand }}</a>{% endfor %}
           <p class="brand-empty" data-brand-empty hidden>No matching brands.</p>
         </div>
-        {% endif %}
         {% endif %}
       {% endfor %}
     </div>
