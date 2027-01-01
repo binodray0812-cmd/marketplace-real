@@ -33,17 +33,17 @@
     <div class="department-content" id="departments">
       {% for slug, name, icon, subcategories in departments %}
         {% if active_department == slug %}
-        <section class="department-promo" aria-label="{{ name }} collection preview">
+        <section class="department-promo{% if slug == 'beauty' %} department-promo-beauty{% endif %}" aria-label="{{ name }} collection preview">
           <div class="department-promo-copy"><p>{{ name|upper }} · RIKRAMART PREVIEW</p><h3>{{ name }} essentials are coming soon</h3><span>Discover curated picks across {{ name|lower }} and more.</span><a href="/?category={{ slug }}#collection">Explore {{ name }} <b aria-hidden="true">↗</b></a></div>
           <div class="department-promo-photo"><img src="{{ department_photo_cards.0.1 }}" alt="Editorial photo showing {{ department_photo_cards.0.0|lower }} products" loading="lazy"></div>
         </section>
         <div class="department-content-head"><div><p class="eyebrow">DISCOVER THE AVAILABLE CATEGORIES</p><h3>{{ name }}</h3></div><a href="/?category={{ slug }}#collection">View all {{ name }} <span aria-hidden="true">↗</span></a></div>
         <nav class="subcategory-rail" aria-label="Popular {{ name }} categories">
-          {% for subcategory_name, subcategory_icon, art_class in subcategories %}{% if forloop.counter <= 5 %}<a href="/?category={{ slug }}&subcategory={{ subcategory_name|urlencode }}#collection"><span class="rail-icon category-art-{{ art_class }}" aria-hidden="true">{{ subcategory_icon }}</span><span>{{ subcategory_name }}</span></a>{% endif %}{% endfor %}
+          {% for category_card in active_subcategory_cards %}{% if forloop.counter <= 5 %}<a href="/?category={{ slug }}&subcategory={{ category_card.name|urlencode }}#collection"><span class="rail-icon"><img src="{{ category_card.photo_url }}" alt="" loading="lazy"></span><span>{{ category_card.name }}</span></a>{% endif %}{% endfor %}
         </nav>
         <div class="category-tile-grid">
-          {% for subcategory_name, subcategory_icon, art_class in subcategories %}
-          <a class="category-tile" href="/?category={{ slug }}&subcategory={{ subcategory_name|urlencode }}#collection"><span class="category-tile-icon category-art-{{ art_class }}" aria-hidden="true"><span>{{ subcategory_icon }}</span></span><span>{{ subcategory_name }}</span></a>
+          {% for category_card in active_subcategory_cards %}
+          <a class="category-tile" href="/?category={{ slug }}&subcategory={{ category_card.name|urlencode }}#collection"><span class="category-tile-icon"><img src="{{ category_card.photo_url }}" alt="" loading="lazy"></span><span>{{ category_card.name }}</span></a>
           {% endfor %}
         </div>
         <section class="trending-brands" aria-label="Popular {{ name }} categories">

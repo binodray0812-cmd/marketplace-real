@@ -234,6 +234,19 @@ def product_list(request):
     categories = [(slug, label) for slug, label, _, _ in DEPARTMENTS]
     active_department = category if category in {slug for slug, _, _, _ in DEPARTMENTS} else "beauty"
     active_brands = DEPARTMENT_BRANDS[active_department]
+    active_department_categories = next(
+        subcategories for slug, _, _, subcategories in DEPARTMENTS if slug == active_department
+    )
+    department_photo_cards = DEPARTMENT_PHOTO_CARDS[active_department]
+    active_subcategory_cards = [
+        {
+            "name": subcategory_name,
+            "icon": subcategory_icon,
+            "art_class": art_class,
+            "photo_url": department_photo_cards[index % len(department_photo_cards)][1],
+        }
+        for index, (subcategory_name, subcategory_icon, art_class) in enumerate(active_department_categories)
+    ]
     return render(request, "catalog/product_list.html", {
         "products": products,
         "query": query,
@@ -248,7 +261,8 @@ def product_list(request):
         "departments": DEPARTMENTS,
         "active_department": active_department,
         "active_brands": active_brands,
-        "department_photo_cards": DEPARTMENT_PHOTO_CARDS[active_department],
+        "department_photo_cards": department_photo_cards,
+        "active_subcategory_cards": active_subcategory_cards,
         "saved_product_ids": {
             int(value) for value in request.session.get("wishlist", [])
             if str(value).isdigit()
