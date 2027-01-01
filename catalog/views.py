@@ -168,7 +168,7 @@ def product_list(request):
     if sort not in sort_options:
         sort = "featured"
     products = products.order_by(*sort_options[sort])
-    categories = [(slug, label) for slug, label, _ in DEPARTMENTS]
+    categories = [(slug, label) for slug, label, _, _ in DEPARTMENTS]
     return render(request, "catalog/product_list.html", {
         "products": products,
         "query": query,
