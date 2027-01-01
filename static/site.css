@@ -649,3 +649,23 @@ button:hover, .button:hover { color: #ffffff; background: #0045cc; }
 .rail-icon { overflow: hidden; color: #24354b; background: #f4f5f7; }
 .rail-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .category-tile:hover .category-tile-icon { border-color: #b6caff; background: #f4f5f7; }
+.hero { grid-template-columns: minmax(0,1.05fr) minmax(300px,.95fr); gap: clamp(24px,4vw,54px); }
+.hero-copy { max-width: 610px; }
+.hero-photo-grid { display: grid; grid-template-columns: 1.08fr .92fr; grid-template-rows: repeat(2,minmax(110px,1fr)); gap: 10px; height: clamp(250px,29vw,350px); padding: 5px; }
+.hero-photo { position: relative; display: block; min-width: 0; min-height: 0; overflow: hidden; border: 2px solid rgba(255,255,255,.82); border-radius: 17px; background: rgba(255,255,255,.18); box-shadow: 0 15px 32px rgba(0,27,105,.24); }
+.hero-photo-main { grid-row: 1 / span 2; }
+.hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.hero-photo:hover img { transform: scale(1.05); }
+.hero-photo::after { position: absolute; inset: 30% 0 0; background: linear-gradient(transparent,rgba(0,22,82,.63)); content: ""; }
+.hero-photo > span { position: absolute; z-index: 1; bottom: 12px; left: 13px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; color: #fff; background: rgba(7,31,82,.42); font-size: .62rem; font-weight: 800; letter-spacing: .12em; backdrop-filter: blur(7px); }
+.hero-gallery-badge { position: absolute; z-index: 3; right: 3px; bottom: -7px; display: flex; align-items: center; gap: 9px; padding: 10px 14px; border: 1px solid #e8efff; border-radius: 14px; color: #18345b; background: #fff; box-shadow: 0 12px 30px rgba(0,26,93,.22); }
+.hero-gallery-badge > b { color: #0057ff; font-size: 1.3rem; line-height: 1; }
+.hero-gallery-badge > span { font-size: .63rem; font-weight: 700; line-height: 1.15; }
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; gap: 12px; }
+  .hero-art { min-height: 0; margin: 3px 4px 8px; }
+  .hero-photo-grid { height: 220px; grid-template-rows: repeat(2,minmax(90px,1fr)); gap: 7px; }
+  .hero-photo { border-radius: 13px; }
+  .hero-photo > span { bottom: 8px; left: 8px; padding: 5px 7px; font-size: .52rem; }
+  .hero-gallery-badge { right: 0; bottom: -10px; padding: 8px 11px; }
+}
