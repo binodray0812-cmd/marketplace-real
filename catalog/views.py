@@ -17,14 +17,14 @@ from .models import Order, OrderItem, Product
 
 DEPARTMENTS = [
     ("beauty", "Beauty", "✿", [
-        ("Skin Care", "✧", "jar"), ("Cleansers & Face Wash", "◒", "tube"), ("Toners", "◉", "bottle"), ("Serums", "✦", "dropper"),
-        ("Moisturizers", "☁", "cream"), ("Sunscreen", "☀", "sun"), ("Face Masks", "◌", "mask"), ("K-Beauty", "✿", "flower"),
+        ("Skin Care", "✧", "jar"), ("Cleansers & Face Wash", "◒", "soap"), ("Toners", "◉", "bottle"), ("Serums", "✦", "dropper"),
+        ("Moisturizers", "☁", "cream"), ("Sunscreen", "☀", "sun"), ("Face Masks", "◌", "mask"), ("K-Beauty", "✿", "kbeauty"),
         ("Makeup", "✦", "palette"), ("Face Makeup", "◉", "compact"), ("Eye Makeup", "◉", "eye"), ("Lip Makeup", "♥", "lip"),
         ("Nail Care", "✿", "nail"), ("Hair Care", "♧", "comb"), ("Shampoo & Conditioner", "◒", "shampoo"),
         ("Hair Treatments", "✦", "dropper"), ("Body Care", "♢", "lotion"), ("Bath & Shower", "◌", "bubbles"),
         ("Fragrance", "✧", "perfume"), ("Men's Grooming", "▱", "razor"), ("Beauty Tools", "⌁", "brush"),
     ]),
-    ("fashion", "Fashion", "◈", [("Women", "♧", "fashion"), ("Men", "♢", "fashion"), ("Shoes", "◉", "shoe"), ("Bags", "▱", "bag"), ("Accessories", "✧", "jewelry")]),
+    ("fashion", "Fashion", "◈", [("Women", "♧", "wear"), ("Men", "♢", "wear"), ("Shoes", "◉", "shoe"), ("Bags", "▱", "bag"), ("Accessories", "✧", "jewelry")]),
     ("electronics", "Electronics", "▣", [("Audio", "♫", "audio"), ("Computers", "▰", "computer"), ("Cameras", "◉", "camera"), ("Accessories", "⌁", "tech")]),
     ("mobiles", "Mobiles", "▯", [("Smartphones", "▯", "phone"), ("Tablets", "▭", "tablet"), ("Cases & Accessories", "◫", "phone-case")]),
     ("books", "Books", "▤", [("Fiction", "▤", "book"), ("Nonfiction", "▥", "book"), ("Education", "✎", "pencil"), ("Children's Books", "☆", "book")]),

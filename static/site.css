@@ -450,30 +450,71 @@ button:hover, .button:hover { color: #ffffff; background: #0045cc; }
 .category-tile-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px 12px; }
 .category-tile { min-width: 0; display: grid; justify-items: center; gap: 8px; color: #263d58; font-size: .78rem; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; }
 .category-tile-icon { position: relative; isolation: isolate; width: min(100%,104px); aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border: 0; border-radius: 23px; color: #ffffff; background: #0057ff; font-size: clamp(1.6rem,4vw,2.4rem); transition: transform .18s ease, background .18s ease; }
-.category-tile-icon::before { position: absolute; z-index: -1; bottom: 17%; left: 34%; width: 32%; height: 58%; border-radius: 9px 9px 12px 12px; background: #ffffff; box-shadow: inset 0 -7px 0 rgba(0,87,255,.12); content: ""; }
-.category-tile-icon::after { position: absolute; z-index: -1; top: 14%; left: 44%; width: 12%; height: 9%; border-radius: 3px 3px 0 0; background: #ffffff; content: ""; }
-.category-tile-icon > span { display: grid; width: 39px; height: 39px; place-items: center; border-radius: 50%; color: #0057ff; background: #ffffff; font-size: 1.3rem; line-height: 1; box-shadow: 0 4px 10px rgba(0,36,140,.18); }
-.category-art-jar::before, .category-art-cream::before, .category-art-compact::before { bottom: 26%; left: 26%; width: 48%; height: 34%; border-radius: 12px 12px 15px 15px; }
-.category-art-jar::after, .category-art-cream::after, .category-art-compact::after { top: 31%; left: 25%; width: 50%; height: 10%; border-radius: 5px; }
-.category-art-tube::before { clip-path: polygon(8% 0,92% 0,78% 88%,22% 88%); }
-.category-art-tube::after { top: auto; bottom: 12%; left: 43%; width: 14%; height: 8%; border-radius: 2px; }
-.category-art-dropper::before { bottom: 18%; left: 37%; width: 26%; height: 48%; border-radius: 7px; }
-.category-art-dropper::after { top: 17%; left: 44%; width: 12%; height: 17%; border-radius: 4px 4px 1px 1px; }
-.category-art-sun::before { top: 25%; bottom: auto; left: 29%; width: 42%; height: 42%; border-radius: 50%; box-shadow: 0 0 0 8px rgba(255,255,255,.18); }
-.category-art-sun::after { top: 18%; left: 48%; width: 4%; height: 64%; border-radius: 5px; transform: rotate(45deg); }
-.category-art-mask::before { top: 20%; bottom: auto; left: 27%; width: 46%; height: 58%; border-radius: 46% 46% 42% 42%; }
-.category-art-flower::before { top: 22%; bottom: auto; left: 28%; width: 44%; height: 44%; border-radius: 50%; box-shadow: 0 0 0 9px rgba(255,255,255,.2), 0 0 0 17px rgba(255,255,255,.12); }
-.category-art-palette::before { bottom: 24%; left: 22%; width: 56%; height: 40%; border-radius: 12px 12px 20px 12px; transform: rotate(-8deg); }
-.category-art-eye::before { bottom: 29%; left: 21%; width: 58%; height: 33%; border-radius: 70% 15%; transform: rotate(-2deg); }
-.category-art-lip::before { bottom: 21%; left: 37%; width: 26%; height: 48%; border-radius: 8px 8px 4px 4px; transform: rotate(8deg); }
-.category-art-comb::before, .category-art-brush::before { bottom: 21%; left: 42%; width: 16%; height: 53%; border-radius: 8px; transform: rotate(28deg); }
-.category-art-comb::after { top: 19%; left: 30%; width: 42%; height: 13%; border-radius: 5px; transform: rotate(28deg); }
-.category-art-bubbles::before { top: 24%; bottom: auto; left: 29%; width: 42%; height: 42%; border: 7px solid #ffffff; border-radius: 50%; background: transparent; box-shadow: -15px 20px 0 -7px #ffffff, 16px 21px 0 -8px #ffffff; }
-.category-art-perfume::before { bottom: 19%; left: 28%; width: 44%; height: 52%; border-radius: 14px 14px 9px 9px; }
-.category-art-perfume::after { top: 17%; left: 42%; width: 16%; height: 13%; border-radius: 5px 5px 0 0; }
-.category-art-razor::before { bottom: 17%; left: 45%; width: 10%; height: 49%; border-radius: 8px; transform: rotate(16deg); }
-.category-art-razor::after { top: 21%; left: 30%; width: 40%; height: 16%; border-radius: 8px; transform: rotate(16deg); }
-.category-art-brush::after { top: 18%; left: 34%; width: 32%; height: 15%; border-radius: 10px 10px 3px 3px; }
+.category-tile-icon::before, .category-tile-icon::after { position: absolute; content: ""; }
+.category-tile-icon > span { position: relative; z-index: 2; display: grid; width: auto; height: auto; place-items: center; color: #ffffff; background: transparent; font-size: clamp(1.7rem,4vw,2.7rem); line-height: 1; text-shadow: 0 3px 9px rgba(0,25,100,.22); }
+/* Original, high-contrast category illustrations. Each tile has its own recognizable object. */
+.category-art-jar::before, .category-art-cream::before, .category-art-compact::before { bottom: 20%; left: 25%; width: 50%; height: 36%; border-radius: 12px 12px 15px 15px; background: #fff; box-shadow: inset 0 -7px 0 rgba(0,87,255,.12); }
+.category-art-jar::after, .category-art-cream::after, .category-art-compact::after { top: 31%; left: 25%; width: 50%; height: 10%; border-radius: 5px; background: #fff; }
+.category-art-soap::before { bottom: 24%; left: 21%; width: 58%; height: 34%; border-radius: 15px; background: #fff; transform: rotate(-12deg); }
+.category-art-soap::after { top: 26%; right: 20%; width: 18%; height: 18%; border: 4px solid #fff; border-radius: 50%; box-shadow: -16px 17px 0 -5px #fff; }
+.category-art-bottle::before { bottom: 19%; left: 34%; width: 32%; height: 54%; border-radius: 8px 8px 11px 11px; background: #fff; }
+.category-art-bottle::after { top: 17%; left: 44%; width: 12%; height: 12%; border-radius: 3px 3px 0 0; background: #fff; }
+.category-art-dropper::before { bottom: 18%; left: 37%; width: 26%; height: 48%; border-radius: 7px; background: #fff; }
+.category-art-dropper::after { top: 17%; left: 44%; width: 12%; height: 17%; border-radius: 4px 4px 1px 1px; background: #fff; }
+.category-art-cream::before { bottom: 22%; left: 22%; width: 56%; height: 32%; border-radius: 14px 14px 17px 17px; }
+.category-art-sun::before { top: 25%; left: 29%; width: 42%; height: 42%; border-radius: 50%; background: #fff; box-shadow: 0 0 0 8px rgba(255,255,255,.18); }
+.category-art-sun::after { top: 18%; left: 48%; width: 4%; height: 64%; border-radius: 5px; background: #fff; transform: rotate(45deg); }
+.category-art-mask::before { top: 20%; left: 27%; width: 46%; height: 58%; border-radius: 46% 46% 42% 42%; background: #fff; }
+.category-art-kbeauty::before { bottom: 18%; left: 15%; width: 22%; height: 40%; border-radius: 7px; background: #fff; box-shadow: inset 0 -6px 0 rgba(0,87,255,.13); }
+.category-art-kbeauty::after { bottom: 18%; right: 15%; width: 23%; height: 53%; border-radius: 8px; background: #fff; box-shadow: inset 0 -7px 0 rgba(0,87,255,.13); }
+.category-art-kbeauty > span { width: 23px; height: 32px; border: 3px solid #fff; border-radius: 7px 7px 10px 10px; font-size: 1rem; text-shadow: none; }
+.category-art-palette::before { bottom: 24%; left: 22%; width: 56%; height: 40%; border-radius: 12px 12px 20px 12px; background: #fff; transform: rotate(-8deg); }
+.category-art-compact::before { bottom: 23%; left: 24%; width: 52%; height: 35%; border: 4px solid #fff; border-radius: 50%; background: transparent; }
+.category-art-compact::after { top: 26%; left: 30%; width: 40%; height: 17%; border-radius: 50% 50% 5px 5px; background: #fff; }
+.category-art-eye::before { bottom: 29%; left: 21%; width: 58%; height: 33%; border-radius: 70% 15%; background: #fff; transform: rotate(-2deg); }
+.category-art-eye::after { top: 43%; left: 43%; width: 14%; height: 14%; border: 4px solid #0057ff; border-radius: 50%; background: #fff; }
+.category-art-lip::before { bottom: 21%; left: 37%; width: 26%; height: 48%; border-radius: 8px 8px 4px 4px; background: #fff; transform: rotate(8deg); }
+.category-art-lip::after { top: 19%; left: 39%; width: 22%; height: 12%; border-radius: 8px 8px 2px 2px; background: #fff; transform: rotate(8deg); }
+.category-art-nail::before { bottom: 20%; left: 35%; width: 30%; height: 45%; border-radius: 7px 7px 11px 11px; background: #fff; }
+.category-art-nail::after { top: 19%; left: 43%; width: 14%; height: 16%; border-radius: 3px 3px 0 0; background: #fff; }
+.category-art-comb::before { bottom: 21%; left: 42%; width: 16%; height: 53%; border-radius: 8px; background: #fff; transform: rotate(28deg); }
+.category-art-comb::after { top: 19%; left: 30%; width: 42%; height: 13%; border-radius: 5px; background: #fff; transform: rotate(28deg); }
+.category-art-shampoo::before, .category-art-lotion::before { bottom: 17%; left: 34%; width: 32%; height: 55%; border-radius: 8px 8px 12px 12px; background: #fff; }
+.category-art-shampoo::after { top: 19%; left: 40%; width: 20%; height: 9%; border-radius: 3px 3px 0 0; background: #fff; }
+.category-art-lotion::after { top: 19%; left: 53%; width: 16%; height: 8%; border-radius: 3px; background: #fff; }
+.category-art-bubbles::before { top: 24%; left: 29%; width: 42%; height: 42%; border: 7px solid #fff; border-radius: 50%; background: transparent; box-shadow: -15px 20px 0 -7px #fff, 16px 21px 0 -8px #fff; }
+.category-art-perfume::before { bottom: 19%; left: 28%; width: 44%; height: 52%; border-radius: 14px 14px 9px 9px; background: #fff; }
+.category-art-perfume::after { top: 17%; left: 42%; width: 16%; height: 13%; border-radius: 5px 5px 0 0; background: #fff; }
+.category-art-razor::before { bottom: 17%; left: 45%; width: 10%; height: 49%; border-radius: 8px; background: #fff; transform: rotate(16deg); }
+.category-art-razor::after { top: 21%; left: 30%; width: 40%; height: 16%; border-radius: 8px; background: #fff; transform: rotate(16deg); }
+.category-art-brush::before { bottom: 18%; left: 43%; width: 14%; height: 53%; border-radius: 7px; background: #fff; transform: rotate(25deg); }
+.category-art-brush::after { top: 17%; left: 33%; width: 34%; height: 18%; border-radius: 11px 11px 3px 3px; background: #fff; transform: rotate(25deg); }
+.category-art-wear::before { bottom: 18%; left: 23%; width: 54%; height: 54%; background: #fff; clip-path: polygon(20% 0,36% 12%,64% 12%,80% 0,100% 20%,82% 39%,75% 31%,75% 100%,25% 100%,25% 31%,18% 39%,0 20%); }
+.category-art-shoe::before { bottom: 24%; left: 18%; width: 64%; height: 30%; border-radius: 50% 18px 15px 15px; background: #fff; transform: rotate(-12deg); }
+.category-art-shoe::after { bottom: 20%; left: 20%; width: 62%; height: 9%; border-radius: 50%; background: #fff; }
+.category-art-bag::before { bottom: 18%; left: 23%; width: 54%; height: 49%; border-radius: 10px 10px 17px 17px; background: #fff; }
+.category-art-bag::after { top: 19%; left: 37%; width: 26%; height: 24%; border: 5px solid #fff; border-bottom: 0; border-radius: 22px 22px 0 0; background: transparent; }
+.category-art-jewelry::before { top: 22%; left: 32%; width: 36%; height: 36%; border: 6px solid #fff; border-radius: 50%; background: transparent; }
+.category-art-jewelry::after { bottom: 19%; left: 40%; width: 20%; height: 22%; background: #fff; clip-path: polygon(50% 0,100% 45%,50% 100%,0 45%); }
+.category-art-audio::before { top: 22%; left: 22%; width: 56%; height: 50%; border: 8px solid #fff; border-bottom: 0; border-radius: 40px 40px 0 0; background: transparent; }
+.category-art-audio::after { bottom: 20%; left: 20%; width: 18%; height: 28%; border-radius: 7px; background: #fff; box-shadow: 44px 0 0 #fff; }
+.category-art-computer::before { top: 21%; left: 17%; width: 66%; height: 43%; border: 6px solid #fff; border-radius: 7px; background: transparent; }
+.category-art-computer::after { bottom: 17%; left: 40%; width: 20%; height: 15%; background: #fff; clip-path: polygon(35% 0,65% 0,75% 100%,25% 100%); }
+.category-art-camera::before { bottom: 23%; left: 18%; width: 64%; height: 42%; border-radius: 10px; background: #fff; }
+.category-art-camera::after { top: 26%; left: 39%; width: 22%; height: 22%; border: 6px solid #0057ff; border-radius: 50%; background: #fff; }
+.category-art-tech::before { top: 22%; left: 22%; width: 56%; height: 56%; border: 7px solid #fff; border-radius: 18px; background: transparent; }
+.category-art-tech::after { top: 39%; left: 39%; width: 22%; height: 22%; border-radius: 50%; background: #fff; }
+.category-art-phone::before, .category-art-phone-case::before { top: 14%; left: 31%; width: 38%; height: 72%; border: 5px solid #fff; border-radius: 12px; background: transparent; }
+.category-art-phone::after { top: 22%; left: 44%; width: 12%; height: 4%; border-radius: 4px; background: #fff; }
+.category-art-tablet::before { top: 20%; left: 18%; width: 64%; height: 58%; border: 6px solid #fff; border-radius: 12px; background: transparent; }
+.category-art-tablet::after { bottom: 26%; left: 47%; width: 6%; height: 6%; border-radius: 50%; background: #fff; }
+.category-art-phone-case::after { top: 22%; left: 36%; width: 9%; height: 9%; border-radius: 3px; background: #fff; box-shadow: 12px 0 0 #fff; }
+.category-art-book::before { top: 20%; left: 22%; width: 56%; height: 59%; border-radius: 6px 12px 12px 6px; background: #fff; box-shadow: inset 7px 0 0 rgba(0,87,255,.18); }
+.category-art-book::after { top: 32%; left: 35%; width: 36%; height: 5%; background: #0057ff; box-shadow: 0 12px 0 #0057ff, 0 24px 0 #0057ff; }
+.category-art-pencil::before { top: 16%; left: 43%; width: 14%; height: 68%; border-radius: 5px; background: #fff; transform: rotate(28deg); }
+.category-art-pencil::after { top: 14%; left: 47%; width: 8%; height: 13%; background: #fff; clip-path: polygon(50% 0,100% 100%,0 100%); transform: rotate(28deg); }
+.category-art-home::before { top: 27%; left: 21%; width: 58%; height: 52%; border-radius: 6px; background: #fff; clip-path: polygon(50% 0,100% 40%,90% 40%,90% 100%,10% 100%,10% 40%,0 40%); }
+.category-art-home::after { bottom: 19%; left: 44%; width: 14%; height: 25%; border-radius: 5px 5px 0 0; background: #0057ff; }
 .category-tile:hover .category-tile-icon { transform: translateY(-2px); background: #0045cc; }
 .brand-row { display: grid; grid-template-columns: 1fr; gap: 6px; max-height: 270px; margin-top: 20px; padding: 15px 8px 5px 0; overflow-y: auto; border-top: 1px solid #e6edf7; scrollbar-width: thin; }
 .brand-row strong { position: sticky; top: 0; z-index: 1; padding: 4px 0; color: #0057ff; background: #ffffff; font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; }
