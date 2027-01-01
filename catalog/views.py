@@ -51,15 +51,16 @@ DEPARTMENT_BRANDS = {
 DEPARTMENT_PHOTO_CARDS = {
     "beauty": [
         ("Skin Care", "https://images.unsplash.com/photo-1729952620303-4dc47fb5d93a?auto=format&fit=crop&w=900&q=82"),
-        ("Face Wash", "https://images.unsplash.com/photo-1771519902689-0a5c7be8efe6?auto=format&fit=crop&w=900&q=82"),
+        ("Cleansers & Face Wash", "https://images.unsplash.com/photo-1745141063798-7fa04698ea80?auto=format&fit=crop&w=900&q=82"),
         ("Hair Care", "https://images.unsplash.com/photo-1739980213756-753aea153bb8?auto=format&fit=crop&w=900&q=82"),
         ("Bath & Shower", "https://images.unsplash.com/photo-1642505172984-93bf9b4d6c96?auto=format&fit=crop&w=900&q=82"),
     ],
     "fashion": [
-        ("Women's Fashion", "https://images.unsplash.com/photo-1762395271659-9465152c7e72?auto=format&fit=crop&w=900&q=82"),
-        ("Men's Fashion", "https://images.unsplash.com/photo-1718985342149-7178154e0aee?auto=format&fit=crop&w=900&q=82"),
-        ("Footwear", "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=82"),
-        ("Accessories", "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=82"),
+        ("Women", "https://images.unsplash.com/photo-1788499584618-a270119f1e41?auto=format&fit=crop&w=900&q=82"),
+        ("Men", "https://images.unsplash.com/photo-1786540610338-0fec664e7db4?auto=format&fit=crop&w=900&q=82"),
+        ("Shoes", "https://images.unsplash.com/photo-1772909849803-e1c298df3fd9?auto=format&fit=crop&w=900&q=82"),
+        ("Bags", "https://images.unsplash.com/photo-1585488433921-f2ce041b2d64?auto=format&fit=crop&w=900&q=82"),
+        ("Accessories", "https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&w=900&q=82"),
     ],
     "electronics": [
         ("Computers", "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=82"),
@@ -71,7 +72,6 @@ DEPARTMENT_PHOTO_CARDS = {
         ("Smartphones", "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=82"),
         ("Tablets", "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=82"),
         ("Cases & Accessories", "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=900&q=82"),
-        ("Mobile essentials", "https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=900&q=82"),
     ],
     "books": [
         ("Fiction", "https://images.unsplash.com/photo-1692742593503-bd08f5f54d90?auto=format&fit=crop&w=900&q=82"),
@@ -80,11 +80,70 @@ DEPARTMENT_PHOTO_CARDS = {
         ("Nonfiction", "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=82"),
     ],
     "home": [
-        ("Living Room", "https://images.unsplash.com/photo-1778766017582-44ba4512f532?auto=format&fit=crop&w=900&q=82"),
         ("Kitchen", "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82"),
         ("Bedding", "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=82"),
         ("Decor", "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=82"),
+        ("Storage", "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=900&q=82"),
     ],
+}
+
+# One relevant stock photo for every category tile. The images are editorial
+# inspiration from Unsplash, not listings or representations of store stock.
+DEPARTMENT_CATEGORY_PHOTOS = {
+    "beauty": {
+        "Skin Care": "https://images.unsplash.com/photo-1729952620303-4dc47fb5d93a?auto=format&fit=crop&w=900&q=82",
+        "Cleansers & Face Wash": "https://images.unsplash.com/photo-1745141063798-7fa04698ea80?auto=format&fit=crop&w=900&q=82",
+        "Toners": "https://images.unsplash.com/photo-1770717984645-3e86de003cc3?auto=format&fit=crop&w=900&q=82",
+        "Serums": "https://images.unsplash.com/photo-1777450793530-99a0e7b7fc53?auto=format&fit=crop&w=900&q=82",
+        "Moisturizers": "https://images.unsplash.com/photo-1771053393647-a8c75798f58d?auto=format&fit=crop&w=900&q=82",
+        "Sunscreen": "https://images.unsplash.com/photo-1738721796968-bc0c4a55960d?auto=format&fit=crop&w=900&q=82",
+        "Face Masks": "https://images.unsplash.com/photo-1782159981559-48356f2ad4b7?auto=format&fit=crop&w=900&q=82",
+        "K-Beauty": "https://images.unsplash.com/photo-1627055355570-9e3768ac14ee?auto=format&fit=crop&w=900&q=82",
+        "Makeup": "https://images.unsplash.com/photo-1773387614632-61be4cb0e9d7?auto=format&fit=crop&w=900&q=82",
+        "Face Makeup": "https://images.unsplash.com/photo-1759693164491-01acd5831b09?auto=format&fit=crop&w=900&q=82",
+        "Eye Makeup": "https://images.unsplash.com/photo-1780514153363-597449f02b4e?auto=format&fit=crop&w=900&q=82",
+        "Lip Makeup": "https://images.unsplash.com/photo-1645961359170-c01fa306aa6b?auto=format&fit=crop&w=900&q=82",
+        "Nail Care": "https://images.unsplash.com/photo-1790787064834-4431bdeb031d?auto=format&fit=crop&w=900&q=82",
+        "Hair Care": "https://images.unsplash.com/photo-1739980213756-753aea153bb8?auto=format&fit=crop&w=900&q=82",
+        "Shampoo & Conditioner": "https://images.unsplash.com/photo-1744118343793-5b4edb8ef776?auto=format&fit=crop&w=900&q=82",
+        "Hair Treatments": "https://images.unsplash.com/photo-1758788390320-16e1f280cf49?auto=format&fit=crop&w=900&q=82",
+        "Body Care": "https://images.unsplash.com/photo-1632841176116-68bdbd539917?auto=format&fit=crop&w=900&q=82",
+        "Bath & Shower": "https://images.unsplash.com/photo-1642505172984-93bf9b4d6c96?auto=format&fit=crop&w=900&q=82",
+        "Fragrance": "https://images.unsplash.com/photo-1720366788970-1f42a5e958dd?auto=format&fit=crop&w=900&q=82",
+        "Men's Grooming": "https://images.unsplash.com/photo-1779230778287-75fd0019a77c?auto=format&fit=crop&w=900&q=82",
+        "Beauty Tools": "https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=900&q=82",
+    },
+    "fashion": {
+        "Women": "https://images.unsplash.com/photo-1788499584618-a270119f1e41?auto=format&fit=crop&w=900&q=82",
+        "Men": "https://images.unsplash.com/photo-1786540610338-0fec664e7db4?auto=format&fit=crop&w=900&q=82",
+        "Shoes": "https://images.unsplash.com/photo-1772909849803-e1c298df3fd9?auto=format&fit=crop&w=900&q=82",
+        "Bags": "https://images.unsplash.com/photo-1585488433921-f2ce041b2d64?auto=format&fit=crop&w=900&q=82",
+        "Accessories": "https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&w=900&q=82",
+    },
+    "electronics": {
+        "Audio": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=82",
+        "Computers": "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=82",
+        "Cameras": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=82",
+        "Accessories": "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=900&q=82",
+    },
+    "mobiles": {
+        "Smartphones": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=82",
+        "Tablets": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=82",
+        "Cases & Accessories": "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=900&q=82",
+    },
+    "books": {
+        "Fiction": "https://images.unsplash.com/photo-1692742593503-bd08f5f54d90?auto=format&fit=crop&w=900&q=82",
+        "Nonfiction": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=82",
+        "Education": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=82",
+        "Children's Books": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=82",
+    },
+    "home": {
+        "Kitchen": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=82",
+        "Bedding": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=82",
+        "Decor": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=82",
+        "Storage": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=900&q=82",
+        "Cleaning": "https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=900&q=82",
+    },
 }
 
 
@@ -237,13 +296,21 @@ def product_list(request):
     active_department_categories = next(
         subcategories for slug, _, _, subcategories in DEPARTMENTS if slug == active_department
     )
-    department_photo_cards = DEPARTMENT_PHOTO_CARDS[active_department]
+    department_photo_cards = [
+        (
+            photo_label,
+            DEPARTMENT_CATEGORY_PHOTOS[active_department].get(photo_label, photo_url),
+        )
+        for photo_label, photo_url in DEPARTMENT_PHOTO_CARDS[active_department]
+    ]
     active_subcategory_cards = [
         {
             "name": subcategory_name,
             "icon": subcategory_icon,
             "art_class": art_class,
-            "photo_url": department_photo_cards[index % len(department_photo_cards)][1],
+            "photo_url": DEPARTMENT_CATEGORY_PHOTOS[active_department].get(
+                subcategory_name, department_photo_cards[index % len(department_photo_cards)][1]
+            ),
         }
         for index, (subcategory_name, subcategory_icon, art_class) in enumerate(active_department_categories)
     ]
