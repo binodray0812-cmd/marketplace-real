@@ -23,20 +23,26 @@
   {% if store_settings.contact_email %}<div><span class="trust-icon" aria-hidden="true">♡</span><span><strong>Here to help</strong><small><a href="mailto:{{ store_settings.contact_email }}">Contact our store</a></small></span></div>{% endif %}
 </section>
 <section class="section category-section" aria-labelledby="departments-title">
-  <div class="section-heading">
-    <div><p class="eyebrow">SHOP YOUR WAY</p><h2 id="departments-title">Shop by category</h2></div>
-    <p class="section-note">Start with a department, then choose what you need.</p>
-  </div>
-  <div class="department-grid">
-    {% for slug, name, subcategories in departments %}
-    <article class="department-card{% if forloop.first %} department-card-featured{% endif %}">
-      <a class="department-title" href="/?category={{ slug }}">{{ name }} <span aria-hidden="true">↗</span></a>
-      <div class="subcategory-links">
-        {% for subcategory_name in subcategories %}<a href="/?category={{ slug }}&subcategory={{ subcategory_name|urlencode }}">{{ subcategory_name }}</a>{% endfor %}
-      </div>
-      {% if forloop.first %}<p class="department-brands-label">Beauty brands</p><div class="brand-links">{% for beauty_brand in beauty_brands %}<a href="/?category=beauty&brand={{ beauty_brand|urlencode }}">{{ beauty_brand }}</a>{% endfor %}</div>{% endif %}
-    </article>
-    {% endfor %}
+  <div class="department-browser">
+    <aside class="department-sidebar" aria-label="All categories">
+      <h2 id="departments-title">All categories</h2>
+      {% for slug, name, icon, subcategories in departments %}
+      <a class="sidebar-department{% if active_department == slug %} is-active{% endif %}" href="/?category={{ slug }}#departments"><span aria-hidden="true">{{ icon }}</span>{{ name }}</a>
+      {% endfor %}
+    </aside>
+    <div class="department-content" id="departments">
+      {% for slug, name, icon, subcategories in departments %}
+        {% if active_department == slug %}
+        <div class="department-content-head"><p class="eyebrow">DISCOVER THE AVAILABLE CATEGORIES</p><h3>{{ name }}</h3><a href="/?category={{ slug }}#collection">View all {{ name }} <span aria-hidden="true">↗</span></a></div>
+        <div class="category-tile-grid">
+          {% for subcategory_name, subcategory_icon in subcategories %}
+          <a class="category-tile" href="/?category={{ slug }}&subcategory={{ subcategory_name|urlencode }}#collection"><span class="category-tile-icon" aria-hidden="true">{{ subcategory_icon }}</span><span>{{ subcategory_name }}</span></a>
+          {% endfor %}
+        </div>
+        {% if slug == "beauty" %}<div class="brand-row"><strong>Beauty brands</strong>{% for beauty_brand in beauty_brands %}<a href="/?category=beauty&brand={{ beauty_brand|urlencode }}#collection">{{ beauty_brand }}</a>{% endfor %}</div>{% endif %}
+        {% endif %}
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% if not query and not category %}

@@ -16,12 +16,12 @@ from .models import Order, OrderItem, Product
 
 
 DEPARTMENTS = [
-    ("beauty", "Beauty", ["Skin Care", "Hair Care", "Makeup", "K-Beauty", "Bath & Body", "Fragrance"]),
-    ("fashion", "Fashion", ["Women", "Men", "Shoes", "Bags", "Accessories"]),
-    ("electronics", "Electronics", ["Audio", "Computers", "Cameras", "Accessories"]),
-    ("mobiles", "Mobiles", ["Smartphones", "Tablets", "Cases & Accessories"]),
-    ("books", "Books", ["Fiction", "Nonfiction", "Education", "Children's Books"]),
-    ("home", "Home", ["Kitchen", "Bedding", "Decor", "Storage", "Cleaning"]),
+    ("beauty", "Beauty", "✿", [("Skin Care", "🧴"), ("Hair Care", "✦"), ("Makeup", "💄"), ("K-Beauty", "✨"), ("Bath & Body", "🫧"), ("Fragrance", "◉")]),
+    ("fashion", "Fashion", "◈", [("Women", "♧"), ("Men", "♢"), ("Shoes", "◉"), ("Bags", "▱"), ("Accessories", "✧")]),
+    ("electronics", "Electronics", "▣", [("Audio", "♫"), ("Computers", "▰"), ("Cameras", "◉"), ("Accessories", "⌁")]),
+    ("mobiles", "Mobiles", "▯", [("Smartphones", "▯"), ("Tablets", "▭"), ("Cases & Accessories", "◫")]),
+    ("books", "Books", "▤", [("Fiction", "▤"), ("Nonfiction", "▥"), ("Education", "✎"), ("Children's Books", "☆")]),
+    ("home", "Home", "⌂", [("Kitchen", "⌂"), ("Bedding", "▱"), ("Decor", "◌"), ("Storage", "▤"), ("Cleaning", "✧")]),
 ]
 
 
@@ -181,6 +181,7 @@ def product_list(request):
         "in_stock": in_stock,
         "categories": categories,
         "departments": DEPARTMENTS,
+        "active_department": category if category in {slug for slug, _, _, _ in DEPARTMENTS} else "beauty",
         "beauty_brands": ["CeraVe", "Cetaphil", "Garnier", "Wild Stone", "L'Oréal", "NIVEA", "Dove", "The Ordinary", "COSRX", "Beauty of Joseon", "Maybelline", "Lakmé"],
         "saved_product_ids": {
             int(value) for value in request.session.get("wishlist", [])
